@@ -5,9 +5,9 @@ One page, Arabic and English, no build step. Open `index.html` in a browser and 
 ## Files
 
 - `index.html` — all the copy, in both languages, side by side
-- `styles.css` — design tokens first (`:root`), then layout; the `@font-face` block at the top is generated from Google Fonts and self-hosted in `fonts/`
+- `styles.css` — design tokens first (`:root`), then layout; the `@font-face` block at the top is generated from Google Fonts and the files are self-hosted here
 - `main.js` — the language switch, 22 lines
-- `fonts/` — IBM Plex Sans Arabic and IBM Plex Mono, woff2, served from this repo
+- the `*.woff2` files next to it — IBM Plex Sans Arabic and IBM Plex Mono, served from this repo
 - `favicon.svg`
 
 ## Publishing
