@@ -57,139 +57,16 @@
   <section class="section" id="work" aria-labelledby="h-work">
     <div class="section-head">
       <h2 id="h-work"><span class="ar">أعمال</span><span class="en">Work</span></h2>
-      <span class="count" dir="ltr">05</span>
+      <span class="count" id="work-count" dir="ltr"></span>
     </div>
 
-    <div class="section-body">
-
-      <article class="proj">
-        <div class="proj-side">
-          <span class="idx" dir="ltr">01</span>
-          <span class="state state-live"><span class="ar">يعمل الآن</span><span class="en">Live</span></span>
-        </div>
-        <div class="proj-main">
-          <h3>InvoiceDesk</h3>
-          <p class="what">
-            <span class="ar">تطبيق فواتير للمستقلين: عملاء، وفواتير ببنود وضريبة، ورابط عام يفتحه العميل بلا حساب، والفاتورة نفسها PDF بالعربية أو الإنجليزية.</span>
-            <span class="en">An invoicing app for freelancers: clients, invoices with line items and tax, a public link a client opens without an account, and the same invoice as a PDF in Arabic or English.</span>
-          </p>
-          <p class="hard">
-            <span class="label"><span class="ar">أصعب ما فيه</span><span class="en">The hard part</span></span>
-            <span class="ar">الفاتورة العربية في PDF. PDFKit يرسم الحروف كما تُعطى له: لا يوصلها ولا يرتب السطر من اليمين. فبنيتُ طبقة النص بنفسي: كل حرف يأخذ شكله المتصل من أنواع الوصل في Unicode، والسطر يُعاد ترتيبه بصريًا ويُكسر على عرض العمود، وكل مقطع يُرسم بالخط الذي يملك حروفه، نسخ عربي للنص العربي وهيلفيتيكا للأرقام.</span>
-            <span class="en">Arabic invoices as PDF. PDFKit draws the code points it is handed: no letter shaping, no right-to-left order. So I built the text layer: each letter takes its joined form from Unicode joining types, the line is reordered visually and wrapped to the column width, and each run is drawn in the font that has its glyphs, a Naskh face for Arabic and Helvetica for numbers.</span>
-          </p>
-          <p class="tech">
-            <span class="t">Express 5</span><span class="t">TypeScript</span><span class="t">Prisma</span><span class="t">PostgreSQL</span><span class="t">PDFKit</span><span class="t">Vitest</span>
-          </p>
-          <p class="links">
-            <a class="link" href="https://invoicedesk-8ezx.onrender.com/i/yN2_EMOvbb2g"><span class="ar">افتح فاتورة نموذجية</span><span class="en">Open a sample invoice</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-            <a class="link" href="https://github.com/Ramymohamed1/invoicedesk"><span class="ar">الكود</span><span class="en">Code</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-          </p>
-          <p class="nolink"><span class="ar">استضافة مجانية: أول تحميل قد يتأخر دقيقة.</span><span class="en">Free hosting: the first load can take a minute.</span></p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-side">
-          <span class="idx" dir="ltr">02</span>
-          <span class="state"><span class="ar">واجهة وخادم</span><span class="en">Client + server</span></span>
-        </div>
-        <div class="proj-main">
-          <h3>Todoapp</h3>
-          <p class="what">
-            <span class="ar">تطبيق مهام كامل في مستودع واحد: واجهة React وواجهة خلفية Express على MongoDB. مشاريع، ومهام لها موعد وأولوية ووسوم، وتصفية وبحث وترتيب، ولوحة إحصاءات.</span>
-            <span class="en">A full todo app in one repo: a React client and an Express API on MongoDB. Projects, todos with a due date, priority and tags, filtering, search and sorting, and a stats dashboard.</span>
-          </p>
-          <p class="hard">
-            <span class="label"><span class="ar">أصعب ما فيه</span><span class="en">The hard part</span></span>
-            <span class="ar">كل قراءة وكتابة تبقى داخل حساب صاحبها، والاختبارات تُثبت ذلك: مستخدم ثانٍ لا يرى مهام الأول، ويحصل على 404 إن طلب واحدة بمعرّفها مباشرة. والدخول برمز وصول قصير العمر مع رمز تحديث يُستبدل في كل استخدام ويُخزَّن مُجزَّأً.</span>
-            <span class="en">Every read and write stays inside the account that owns it, and the tests prove it: a second user sees none of the first user's todos and gets a 404 if they ask for one by its id. Sign-in uses a short-lived access token with a refresh token that rotates on every use and is stored hashed.</span>
-          </p>
-          <p class="tech">
-            <span class="t">Express 5</span><span class="t">TypeScript</span><span class="t">MongoDB</span><span class="t">React 18</span><span class="t">Vite</span><span class="t">Vitest</span>
-          </p>
-          <p class="links">
-            <a class="link" href="https://todo-app-mpn1.onrender.com/"><span class="ar">افتح التطبيق</span><span class="en">Open the app</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-            <a class="link" href="https://github.com/Ramymohamed1/todo-app"><span class="ar">الكود</span><span class="en">Code</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-          </p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-side">
-          <span class="idx" dir="ltr">03</span>
-          <span class="state"><span class="ar">مع فريق</span><span class="en">With a team</span></span>
-        </div>
-        <div class="proj-main">
-          <h3><span class="ar">حجز طاولات المطاعم</span><span class="en">Restaurant reservation</span></h3>
-          <p class="what">
-            <span class="ar">واجهة برمجية لحجز طاولات المطاعم: سعة كل فترة زمنية، وتحقّق من رقم الهاتف برمز، وتحديثات تصل للمتصفح مباشرة. بُني مع فريق مطوّرين، وهذا نصيبي منه: وحدة التصنيفات كاملة، ونهايتا تعديل الحجز وحذفه مع بثّهما لكل من فتح الصفحة، وإصلاح توليد الفترات وفحص الإتاحة.</span>
-            <span class="en">An API for booking restaurant tables: capacity per time slot, phone verification with a code, and updates pushed to the browser live. Built with a team of developers. My part was the categories module end to end, the reservation update and delete endpoints with their live push, and the fix to slot generation and the availability check.</span>
-          </p>
-          <p class="hard">
-            <span class="label"><span class="ar">أصعب ما فيه</span><span class="en">The hard part</span></span>
-            <span class="ar">الفترات: كان المولّد يعرض فترات محجوزة على أنها متاحة. أصلحتُ التوليد وفحص الإتاحة بحيث يُستبعد ما حُجز فعلًا، وربطتُ التعديل والحذف ببثّ فوري لكل من فتح الصفحة بدل انتظار إعادة تحميلها.</span>
-            <span class="en">Slots: the generator was offering already-booked slots as free. I corrected the generation and the availability check so what is booked is excluded, and wired update and delete to a live push for everyone with the page open instead of waiting for a reload.</span>
-          </p>
-          <p class="tech">
-            <span class="t">NestJS</span><span class="t">TypeScript</span><span class="t">PostgreSQL</span><span class="t">Redis</span><span class="t">Socket.IO</span><span class="t">Cloudinary</span>
-          </p>
-          <p class="links">
-            <a class="link" href="https://github.com/Ramymohamed1/restaurant-reservation-api"><span class="ar">الكود</span><span class="en">Code</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-          </p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-side">
-          <span class="idx" dir="ltr">04</span>
-          <span class="state"><span class="ar">قيد البناء</span><span class="en">In progress</span></span>
-        </div>
-        <div class="proj-main">
-          <h3>Store X</h3>
-          <p class="what">
-            <span class="ar">متجر كامل، لا واجهة فقط: خادم Express بـTypeScript، وصفحات تُبنى على الخادم بقوالب EJS، وقاعدة PostgreSQL مباشرة، وفوقها واجهة عربية أول بنسخة إنجليزية مطابقة.</span>
-            <span class="en">A whole store, not just pages: an Express server in TypeScript, pages built on the server from EJS templates, a PostgreSQL database used directly, and an Arabic-first storefront with a mirrored English version.</span>
-          </p>
-          <p class="hard">
-            <span class="label"><span class="ar">أصعب ما فيه</span><span class="en">The hard part</span></span>
-            <span class="ar">العربية هي الأصل وتضبط اتجاه الصفحة من أول عنصر، والإنجليزية تُقرأ من نفس المحتوى لا من نسخة ثانية تُحدَّث وحدها. والاتجاه التالي أن يغيّر الثيم المتجر كله من نفس الرموز، لا من ملف أنماط منفصل لكل شكل.</span>
-            <span class="en">Arabic is the original and sets the direction of the page from the first element; English reads the same content rather than a second copy kept in step by hand. The direction from there is for a theme to restyle the whole store from the same tokens, not from a separate stylesheet per look.</span>
-          </p>
-          <p class="tech">
-            <span class="t">Express 5</span><span class="t">TypeScript</span><span class="t">PostgreSQL</span><span class="t">EJS</span><span class="t">RTL</span>
-          </p>
-          <p class="links"><a class="link" href="https://store-x-yegz.onrender.com"><span class="ar">افتح المتجر</span><span class="en">Open the store</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div class="proj-side">
-          <span class="idx" dir="ltr">05</span>
-          <span class="state state-live"><span class="ar">يعمل الآن</span><span class="en">Live</span></span>
-        </div>
-        <div class="proj-main">
-          <h3><span class="ar">تذكّر</span><span class="en">Tazakr</span></h3>
-          <p class="what">
-            <span class="ar">أذكار الصباح والمساء بمصادرها، وورد قرآن يومي يتذكّر موضعك، ومواقيت صلاة محسوبة لـ 1,636 مدينة مصرية.</span>
-            <span class="en">Morning and evening adhkar with their sources, a daily Quran portion that remembers where you stopped, and prayer times computed for 1,636 Egyptian cities.</span>
-          </p>
-          <p class="hard">
-            <span class="label"><span class="ar">أصعب ما فيه</span><span class="en">The hard part</span></span>
-            <span class="ar">مواقيت الصلاة تُحسب على الجهاز نفسه بلا خدمة خارجية، والموقع يعمل بلا إنترنت بعد أول زيارة، ويُثبَّت على الشاشة الرئيسية.</span>
-            <span class="en">Prayer times are computed on the device with no outside service, the site keeps working offline after the first visit, and it installs to the home screen.</span>
-          </p>
-          <p class="tech">
-            <span class="t">JavaScript</span><span class="t">Service worker</span><span class="t">Offline storage</span><span class="t">On-device prayer times</span>
-          </p>
-          <p class="links">
-            <a class="link" href="https://ramymohamed1.github.io/tazakr/"><span class="ar">افتح الموقع</span><span class="en">Open the site</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-            <a class="link" href="https://github.com/Ramymohamed1/tazakr"><span class="ar">الكود</span><span class="en">Code</span><svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.6 8.4 8.4 3.6M4.7 3.6H8.4V7.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
-          </p>
-        </div>
-      </article>
-
-
+    <div class="section-body" id="projects">
+      <noscript>
+        <p class="what">
+          <span class="ar">قائمة الأعمال تُبنى من ملف <code>projects.js</code> وتحتاج JavaScript. كل المستودعات على <a class="link" href="https://github.com/Ramymohamed1">github.com/Ramymohamed1</a>.</span>
+          <span class="en">The work list is built from <code>projects.js</code> and needs JavaScript. Every repository is on <a class="link" href="https://github.com/Ramymohamed1">github.com/Ramymohamed1</a>.</span>
+        </p>
+      </noscript>
     </div>
   </section>
 
@@ -245,11 +122,12 @@
 
 <footer class="foot">
   <p class="mono">
-    <span class="ar">هذه الصفحة مكتوبة بخط اليد: HTML وCSS و22 سطرًا من JavaScript. لا framework ولا خطوط من خدمة خارجية.</span>
-    <span class="en">This page is hand-written: HTML, CSS and 22 lines of JavaScript. No framework, no fonts from anyone else's server.</span>
+    <span class="ar">هذه الصفحة مكتوبة بخط اليد: HTML وCSS وملف JavaScript واحد يقرأ قائمة الأعمال من <code>projects.js</code>. لا framework، ولا خطوة بناء، ولا خطوط من خدمة خارجية.</span>
+    <span class="en">This page is hand-written: HTML, CSS and one JavaScript file that reads the work list from <code>projects.js</code>. No framework, no build step, no fonts from anyone else's server.</span>
   </p>
 </footer>
 
+<script src="projects.js" defer></script>
 <script src="main.js" defer></script>
 </body>
 </html>
