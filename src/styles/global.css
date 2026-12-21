@@ -662,6 +662,16 @@ main:focus {
   min-height: 60vh;
 }
 
+/* The portrait capture replaces the desktop frame on a phone, so the frame
+   takes the phone's own ratio instead of cropping it to a desktop one. */
+@media (max-width: 700px) {
+  .card-fig picture img {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: fill;
+  }
+}
+
 @media (max-width: 760px) {
   .facts,
   .nums {
