@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import type { Lang } from '../lib/i18n';
@@ -8,6 +9,9 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** False for the 404 page, which exists in one language only. */
+  translated?: boolean;
+  noindex?: boolean;
   /** Where the language switch points from; the 404 page sends it home. */
   navPath?: string;
 }
@@ -20,8 +24,7 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <Seo lang={lang} title={title} description={description} translated={translated} noindex={noindex} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
