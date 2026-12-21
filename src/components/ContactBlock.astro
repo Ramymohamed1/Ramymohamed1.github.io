@@ -1,0 +1,25 @@
+---
+import { contact } from '../data/home';
+import { site } from '../data/site';
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const strings = ui[lang];
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(strings.emailSubject)}`;
+---
+<p class="contact-lead">{contact.lead[lang]}</p>
+<div class="contact-links">
+  <a class="big-link" href={mailto}>
+    <span class="mono">{contact.emailLabel[lang]}</span>
+    <span class="big-link-v">{site.email}</span>
+  </a>
+  <a class="big-link" href={site.github} rel="me noopener">
+    <span class="mono">{contact.githubLabel[lang]}</span>
+    <span class="big-link-v">github.com/Ramymohamed1</span>
+  </a>
+</div>

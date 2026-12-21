@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<ul class="cards">
+  {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+</ul>

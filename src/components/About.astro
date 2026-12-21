@@ -1,0 +1,29 @@
+---
+import { about, background } from '../data/home';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+<div class="prose">
+  {about.paragraphs.map((paragraph) => <p>{paragraph[lang]}</p>)}
+</div>
+<p class="aside">{about.note[lang]}</p>
+{
+  background.length > 0 && (
+    <ul class="background">
+      {background.map((entry) => (
+        <li>
+          <h3>{entry.title[lang]}</h3>
+          <p>
+            {entry.organisation[lang]} · {entry.period}
+          </p>
+          {entry.detail && <p>{entry.detail[lang]}</p>}
+        </li>
+      ))}
+    </ul>
+  )
+}

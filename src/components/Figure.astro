@@ -1,0 +1,23 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+  narrow?: boolean;
+}
+
+const { src, alt, caption, width, height, narrow = false } = Astro.props;
+---
+<figure class:list={['shot', narrow && 'shot-narrow']}>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <figcaption class="mono">{caption}</figcaption>}
+</figure>

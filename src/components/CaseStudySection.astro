@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  items: string[];
+  variant?: 'prose' | 'list';
+}
+
+const { title, items, variant = 'list' } = Astro.props;
+---
+<section class:list={['case-sec', variant === 'prose' && 'case-lead']}>
+  <h2>{title}</h2>
+  {
+    variant === 'prose' ? (
+      items.map((item) => <p>{item}</p>)
+    ) : (
+      <ul>
+        {items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+</section>

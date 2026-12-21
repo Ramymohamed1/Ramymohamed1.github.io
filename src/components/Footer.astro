@@ -1,0 +1,18 @@
+---
+import { ui } from '../i18n/ui';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const strings = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>{strings.footerNote}</p>
+    <p class="mono">© {year} {strings.rights}</p>
+  </div>
+</footer>

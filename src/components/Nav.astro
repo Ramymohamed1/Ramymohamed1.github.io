@@ -1,0 +1,38 @@
+---
+import { ui } from '../i18n/ui';
+import { site } from '../data/site';
+import { switchPath, type Lang } from '../lib/i18n';
+import { homePath, sectionAnchor } from '../lib/routes';
+
+interface Props {
+  lang: Lang;
+  /** Override the path the switch keeps; the 404 page points it at the home page. */
+  path?: string;
+}
+
+const { lang, path } = Astro.props;
+const strings = ui[lang];
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+// The switch keeps the reader on the page they are already reading.
+const otherHref = switchPath(other, path ?? Astro.url.pathname);
+---
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href={homePath(lang)}>{site.name[lang]}</a>
+    <nav class="nav" aria-label={strings.navLabel}>
+      <a href={sectionAnchor(lang, 'work')}>{strings.nav.work}</a>
+      <a href={sectionAnchor(lang, 'about')}>{strings.nav.about}</a>
+      <a href={sectionAnchor(lang, 'contact')}>{strings.nav.contact}</a>
+    </nav>
+    <a
+      class="lang-link"
+      href={otherHref}
+      hreflang={other}
+      lang={other}
+      aria-label={strings.switchLabel}
+      title={strings.switchLabel}
+    >
+      {strings.switchTo}
+    </a>
+  </div>
+</header>

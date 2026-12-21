@@ -1,0 +1,39 @@
+---
+import { hero } from '../data/home';
+import { sectionAnchor } from '../lib/routes';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>{hero.eyebrow[lang]}</p>
+    <h1>{hero.headline[lang]}</h1>
+    <p class="lead">{hero.lead[lang]}</p>
+    <div class="cta-row">
+      <a class="btn" href={sectionAnchor(lang, 'work')}>
+        {hero.primaryCta[lang]}
+        <span class="btn-arrow" aria-hidden="true">
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+            <path d="M0.5 5h12M8.5 1l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path>
+          </svg>
+        </span>
+      </a>
+      <a class="btn btn-ghost" href={sectionAnchor(lang, 'contact')}>{hero.secondaryCta[lang]}</a>
+    </div>
+    <dl class="facts">
+      {
+        hero.facts.map((fact) => (
+          <div>
+            <dt class="mono">{fact.k[lang]}</dt>
+            <dd>{fact.v[lang]}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
