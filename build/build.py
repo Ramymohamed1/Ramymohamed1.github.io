@@ -242,11 +242,13 @@ def home():
 
 def case_study(p, rel="../"):
     canonical = f"{URL}/work/{p['slug']}.html"
-    title = f"{p['name']['en']} · Ramy Mohamed"
+    seo = p.get("seo_title") or {}
+    title = seo.get("en") or f"{p['name']['en']} · Ramy Mohamed"
+    title_ar = seo.get("ar") or f"{p['name']['ar']} · رامي محمد"
     desc = p["tagline"]["en"]
     h = head(
         title, desc, rel, canonical, og_title=title, og_desc=desc,
-        title_ar=f"{p['name']['ar']} · رامي محمد", title_en=title,
+        title_ar=title_ar, title_en=title,
         desc_ar=p["tagline"]["ar"], desc_en=desc,
     )
     body = [header(rel), '<article class="case">', '<div class="wrap">']
