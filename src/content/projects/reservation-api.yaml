@@ -1,0 +1,71 @@
+slug: reservation-api
+order: 7
+title:
+  ar: حجز طاولات المطاعم
+  en: Restaurant reservations API
+kicker:
+  ar: واجهة برمجية مع فريق
+  en: API, with a team
+tagline:
+  ar: 'واجهة برمجية لحجز الطاولات: سعة لكل فترة، تحقق من الهاتف برمز، وتحديثات بتوصل للمتصفح فورًا.'
+  en: 'A booking API: capacity per slot, phone verification with a code, and updates that reach the browser
+    the moment they happen.'
+year: '2026'
+role:
+  ar: ثلاث وحدات داخل مشروع فريق
+  en: Three modules inside a team project
+status:
+  ar: مع فريق
+  en: Team project
+stack:
+- NestJS
+- TypeScript
+- PostgreSQL
+- TypeORM
+- Redis
+- Socket.IO
+links:
+- href: https://github.com/Ramymohamed1/restaurant-reservation-api
+  label:
+    ar: الكود
+    en: Code
+  kind: code
+noShotNote:
+  ar: 'مفيش نسخة منشورة، فمفيش صورة: ده API مش واجهة.'
+  en: 'No deployed build and no screenshot: this is an API, not an interface.'
+sections:
+  problem:
+    ar:
+    - المطعم بيحجز بالتليفون على ورق، فالفترة اللي فيها 8 كراسي بتتقفل وهي فاضية، والعميل بيسأل عن حجز
+      محدش شايفه.
+    en:
+    - A restaurant books by phone on paper, so a slot with eight covers gets closed while it is empty,
+      and a guest asks about a booking nobody can see.
+  built:
+    ar:
+    - 'وحدة التصنيفات كاملة: الكيان والـDTOs والخدمة والكونترولر، مع إعداد رفع الصور على Cloudinary اللي
+      بتحتاجه.'
+    - نهايتا تعديل الحجز وحذفه، وبثّ الحدثين لكل من فاتح الصفحة عبر WebSocket بدل انتظار إعادة تحميل.
+    - 'إصلاح توليد الفترات وفحص الإتاحة: كان بيعرض فترات محجوزة على إنها متاحة، وبقى يستبعد المحجوز فعلًا.'
+    en:
+    - 'The categories module end to end: entity, DTOs, service and controller, with the Cloudinary upload
+      setup it needs.'
+    - Reservation update and delete endpoints, with both events pushed to everyone with the page open
+      over WebSocket instead of waiting for a reload.
+    - 'A fix to slot generation and the availability check: it was offering already-booked slots as free,
+      and now excludes what is booked.'
+  hard:
+    ar:
+    - 'السعة: الفترة مش رقم في عمود، هي مجموع حجوزات متداخلة عليها، والتحديث لازم يوصل لكل عميل مفتوح
+      في نفس اللحظة اللي الحجز بيتغير فيها. الاثنان مع بعض هما المشكلة، مش أي واحد فيهم.'
+    en:
+    - 'Capacity: a slot is not a number in a column, it is the sum of the bookings that overlap it, and
+      a change has to reach every open client at the moment the booking changes. The two together are
+      the problem, not either one.'
+  outcome:
+    ar:
+    - المستودع نسخة من مشروع الفريق (رخصة MIT)، وفيه ثلاثة التزامات بتاعتي موثّقة بروابط.
+    - المشروع بيشتغل على PostgreSQL وRedis، وبيتحقق من الهاتف بـTwilio.
+    en:
+    - The repository is a fork of the team project (MIT), carrying my three commits with links to each.
+    - The project runs on PostgreSQL and Redis, and verifies phones through Twilio.

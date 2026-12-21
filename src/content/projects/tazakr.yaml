@@ -1,0 +1,91 @@
+slug: tazakr
+order: 6
+title:
+  ar: تذكّر
+  en: Tazakr
+kicker:
+  ar: تطبيق ويب مثبَّت
+  en: Installable web app
+tagline:
+  ar: أذكار الصباح والمساء بمصادرها، وورد قرآن يومي بيفتكر صفحتك، ومواقيت صلاة محسوبة على جهازك.
+  en: Morning and evening adhkar with their sources, a daily Quran portion that remembers your page, and
+    prayer times computed on your own device.
+year: '2026'
+role:
+  ar: تصميم وتنفيذ كامل
+  en: Design and build, solo
+status:
+  ar: يعمل الآن
+  en: Live
+stack:
+- Vanilla JS
+- Service worker
+- Offline storage
+- GitHub Pages
+links:
+- href: https://ramymohamed1.github.io/tazakr/
+  label:
+    ar: افتح التطبيق
+    en: Open the app
+  kind: live
+- href: https://github.com/Ramymohamed1/tazakr
+  label:
+    ar: الكود
+    en: Code
+  kind: code
+shots:
+  desktop: tazakr-desktop.webp
+  mobile: tazakr-mobile.webp
+  alt:
+    ar: 'الشاشة الرئيسية: الذكر القادم، ومواقيت الصلاة للمنصورة، وبطاقات الأذكار والورد'
+    en: 'The home screen: the next dhikr, prayer times for Mansoura, and cards for adhkar and the daily
+      portion'
+  mobileAlt:
+    ar: الشاشة الرئيسية على الموبايل
+    en: The home screen on a phone
+  caption:
+    ar: الشاشة الرئيسية بعد اختيار المنصورة، والمواقيت محسوبة على الجهاز.
+    en: The home screen after choosing Mansoura, with prayer times computed on the device.
+sections:
+  problem:
+    ar:
+    - تطبيقات الأذكار إما إعلانات، أو بتفتح على النت، أو بتنسى وردك. واللي بيقرأ كل يوم عايز يفتح، يقرأ،
+      ويعرف فاضل له إيه.
+    en:
+    - Adhkar apps are either full of ads, need a connection, or forget where you stopped. Someone reading
+      every day wants to open it, read, and know what is left.
+  built:
+    ar:
+    - أذكار الصباح والمساء بمصادرها، وعدّاد لكل ذكر، وبطاقة للذكر القادم.
+    - ورد قرآن يومي بيفتكر الصفحة اللي وقفت عندها، مع المصحف كامل (604 صفحات).
+    - مواقيت صلاة محسوبة على الجهاز لـ1,636 مدينة (منها 134 مدينة مصرية)، بلا خدمة خارجية.
+    - بيعمل بلا إنترنت بعد أول زيارة، وبيتثبت على الشاشة الرئيسية، والخطوط والبيانات كلها من الموقع نفسه.
+    en:
+    - Morning and evening adhkar with their sources, a counter per dhikr, and a card for the next one.
+    - A daily Quran portion that remembers the page you stopped on, with the full mushaf (604 pages).
+    - Prayer times computed on the device for 1,636 cities (134 of them in Egypt), with no external service.
+    - Works offline after the first visit, installs to the home screen, and loads its fonts and data from
+      the same site.
+  hard:
+    ar:
+    - 'حساب المواقيت بنفسه على الجهاز: مفيش API، لأن التطبيق لازم يفتح في الفجر وفي مكان مقطوع فيه النت.
+      الحساب بيعتمد على إحداثيات المدينة والمنطقة الزمنية بتاعتها، والتوقيت المعروض هو توقيت المدينة اللي
+      اخترتها مش توقيت الجهاز.'
+    - 'الأوفلاين: service worker بيخزن الأصول والبيانات، والاختيار نفسه محفوظ على الجهاز، فالتطبيق بيفتح
+      ويشتغل بعد أول زيارة.'
+    - 'العربية في واجهة كاملة: خط عربي محمّل من الموقع، واتجاه من أول عنصر، وأرقام تُعرض كما تُقرأ.'
+    en:
+    - 'Computing the times on the device itself: no API, because the app has to open at dawn and in a
+      place with no connection. The calculation uses the city''s coordinates and its own timezone, and
+      the clock shown is the chosen city''s, not the phone''s.'
+    - 'Offline: a service worker caches the assets and the data, and the chosen city is stored on the
+      device, so the app opens and works after the first visit.'
+    - 'Arabic across the whole interface: a font served from the site, direction from the first element,
+      and numbers shown the way they are read.'
+  outcome:
+    ar:
+    - منشور على GitHub Pages، وبيتثبت على الشاشة الرئيسية زي أي تطبيق.
+    - الصور فوق من النسخة المنشورة، بعد اختيار مدينة.
+    en:
+    - Deployed on GitHub Pages, and it installs to the home screen like any app.
+    - The screenshots above are the deployed build, after picking a city.

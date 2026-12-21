@@ -1,0 +1,107 @@
+slug: invoicedesk
+order: 2
+title:
+  ar: InvoiceDesk
+  en: InvoiceDesk
+kicker:
+  ar: فواتير ومستحقات
+  en: Invoicing and receivables
+tagline:
+  ar: 'نظام فواتير ومستحقات للمستقلين وأصحاب الأعمال الصغيرة: عملاء وبنود وميعاد استحقاق، ورابط عام يفتحه
+    العميل بلا حساب، وفاتورة PDF عربي مظبوطة. مش كاشير ولا نقطة بيع.'
+  en: 'Invoicing and receivables for freelancers and small businesses: clients, line items, due dates,
+    a public link the client opens with no account, and a correct Arabic PDF. Not a till, not a point
+    of sale.'
+year: '2026'
+role:
+  ar: تصميم وتنفيذ كامل
+  en: Design and build, solo
+status:
+  ar: يعمل الآن
+  en: Live
+stack:
+- Express 5
+- TypeScript
+- Prisma
+- PostgreSQL
+- PDFKit
+- Vitest
+links:
+- href: https://invoicedesk-8ezx.onrender.com/i/yN2_EMOvbb2g
+  label:
+    ar: افتح فاتورة نموذجية
+    en: Open a sample invoice
+  kind: live
+- href: https://github.com/Ramymohamed1/invoicedesk
+  label:
+    ar: الكود
+    en: Code
+  kind: code
+note:
+  ar: الرابط بيوجه للوحة التحكم، ولوحة التحكم بتحمي نفسها بحد لعدد المساحات التجريبية من نفس العنوان،
+    فساعات بترد 429. رابط الفاتورة فوق مش متأثر.
+  en: The root URL leads to the dashboard, and the dashboard rate-limits demo workspaces per address,
+    so it sometimes answers 429. The invoice link above is unaffected.
+shots:
+  desktop: invoicedesk-desktop.webp
+  mobile: invoicedesk-mobile.webp
+  alt:
+    ar: 'صفحة فاتورة عامة: بيانات النشاط والعميل والبنود والإجمالي'
+    en: 'A public invoice page: business details, client, line items and total'
+  mobileAlt:
+    ar: صفحة الفاتورة على الموبايل
+    en: The invoice page on a phone
+  caption:
+    ar: الرابط العام لفاتورة INV-0002، مفتوح من غير تسجيل دخول.
+    en: The public link for invoice INV-0002, opened without signing in.
+sections:
+  problem:
+    ar:
+    - المستقل بيبعت الفاتورة صورة أو ملف وورد، والعميل بيرجع يسأل عن رقمها وحالتها. والأدوات الجاهزة إما
+      إنجليزية الأول أو باشتراك شهري لحاجة بتتستخدم مرة في الشهر.
+    en:
+    - A freelancer sends an invoice as a photo or a Word file, and the client comes back asking for its
+      number and whether it was paid. Off-the-shelf tools are English-first, or a monthly subscription
+      for something used once a month.
+  built:
+    ar:
+    - عملاء وفواتير ببنود وضريبة وترقيم لكل حساب (INV-0001، INV-0002…)، وحالة تتغيّر لوحدها إلى متأخرة
+      في اليوم اللي بعد الاستحقاق.
+    - المسودة وحدها قابلة للتعديل أو الحذف، فالفاتورة المُرسلة تفضل زي ما العميل شافها.
+    - صفحة عامة /i/<id> بلا حساب، فيها زر تحميل PDF، وزر «دفعت الفاتورة» بيسجّل إقرارًا فقط؛ الفاتورة
+      مش بتتحول لمدفوعة غير بتأكيدك.
+    - 'إعدادات النشاط بتطبع على الفاتورة والـPDF: الاسم، الهاتف، العنوان، بادئة الترقيم، الرقم الضريبي،
+      والشعار.'
+    - 'وضع تجريبي: كل زائر بياخد مساحة خاصة به، فمافيش زائرين بيشوفوا فواتير بعض، وزر واحد يعيد بياناته.'
+    en:
+    - Clients and invoices with line items, tax and per-account numbering (INV-0001, INV-0002...), with
+      the status turning to overdue by itself the day after the due date.
+    - Only a draft can be edited or deleted, so a sent invoice stays exactly as the client saw it.
+    - A public /i/<id> page with no account, a PDF download, and an "I have paid" button that only records
+      a claim; the invoice turns paid when you confirm it.
+    - 'Business settings print on the invoice and the PDF: name, phone, address, numbering prefix, tax
+      registration number and logo.'
+    - A demo mode where each visitor gets a private workspace, so no two visitors see each other's invoices,
+      and one button resets it.
+  hard:
+    ar:
+    - 'الفاتورة العربية في PDF. PDFKit بيرسم الحروف زي ما بتديها له: لا بيوصلها ولا بيرتب السطر من اليمين.
+      فبنيت طبقة نص: كل حرف بياخد شكله المتصل من أنواع الوصل في Unicode، والسطر بيتعاد ترتيبه بصريًا ويتكسر
+      على عرض العمود، وكل مقطع بيترسم بالخط اللي عنده حروفه.'
+    - 'الفرق بين «العميل قال إنه دفع» و«الفاتورة مدفوعة»: الرابط العام ما ينفعش يقفل فاتورة، لأنه ممكن
+      يتبعت لأي حد. الإقرار بيتسجل، والقرار بيفضل لصاحب الفاتورة.'
+    en:
+    - 'The Arabic invoice as a PDF. PDFKit draws the code points it is handed: it does not join them and
+      does not order the line right to left. So I built the text layer: each letter takes its joined form
+      from Unicode joining types, the line is reordered visually and wrapped to the column width, and
+      each run is drawn in the font that has its glyphs.'
+    - 'The difference between "the client says they paid" and "the invoice is paid": a public link cannot
+      settle an invoice, because a link can be forwarded to anyone. The claim is recorded and the decision
+      stays with the invoice owner.'
+  outcome:
+    ar:
+    - نسخة منشورة على Render، والفاتورة اللي فوق فاتورة حقيقية من التشغيل.
+    - المستودع عام، وفيه اختبارات Vitest للـAPI.
+    en:
+    - A build deployed on Render; the invoice above is a real one from that running app.
+    - The repository is public and carries Vitest tests for the API.

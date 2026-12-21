@@ -1,0 +1,115 @@
+slug: grocery-pos
+order: 1
+title:
+  ar: كاشير بقالة
+  en: Grocery POS
+kicker:
+  ar: تشغيل المحل
+  en: Shop operations
+tagline:
+  ar: 'نظام تشغيل محل بقالة: بيع بالباركود، ومخزون، وورديات بتسوية درج، ومرتجعات وآجل، وتقارير يومية،
+    وبيبيع حتى لو قطع الإنترنت. الفاتورة هنا مخرَج من البيع، مش المنتج نفسه.'
+  en: 'A shop operations system: barcode selling, inventory, shifts with drawer reconciliation, returns,
+    credit and daily reports, and it keeps selling when the internet drops. The invoice here is the output
+    of a sale, not the product.'
+year: '2026'
+role:
+  ar: تصميم وتنفيذ كامل
+  en: Design and build, solo
+status:
+  ar: يعمل الآن
+  en: Live
+stack:
+- Node.js 22
+- node:sqlite
+- Vanilla JS
+- Service worker
+- SQLite
+links:
+- href: https://grocery-pos-73ce.onrender.com/
+  label:
+    ar: افتح الكاشير
+    en: Open the till
+  kind: live
+privateNote:
+  ar: المستودع خاص. الكود والـDEPLOY متاحين للمراجعة عند الطلب.
+  en: The repository is private. Code and deployment docs are available for review on request.
+shots:
+  desktop: grocery-pos-desktop.webp
+  mobile: grocery-pos-mobile.webp
+  alt:
+    ar: 'شاشة البيع في الكاشير: أربعة أصناف في السلة والإجمالي 213 جنيهًا'
+    en: 'The sale screen: four lines in the cart, total 213 EGP'
+  mobileAlt:
+    ar: 'نفس الشاشة على الموبايل: السلة فوق وأزرار الدفع الكبيرة تحت'
+    en: 'The same screen on a phone: cart above, large payment buttons below'
+  caption:
+    ar: شاشة البيع في النسخة المنشورة، وفيها 70 صنفًا مزروعًا للعرض.
+    en: The sale screen in the deployed build, with its 70 seeded demo products.
+sections:
+  problem:
+    ar:
+    - المحل الصغير بيبيع من الآلة، والآجل في دفتر، والمرتجع بلا فاتورة، والتقرير بيتكتب آخر اليوم. النتيجة
+      إن صاحب المحل مش عارف فلوسه فين، والكاشير بيقف يسأل على سعر صنف.
+    en:
+    - A small shop sells from a machine, keeps credit in a notebook, takes returns without a receipt,
+      and writes the day's report at closing. The owner cannot say where the money went, and the cashier
+      stops to ask the price of an item.
+  built:
+    ar:
+    - بيع بالباركود أو بالاسم، واختصارات لوحة مفاتيح (F1 باركود، F2 بحث، F3 نقدي، F5 آجل، Esc تفريغ السلة)،
+      والكتابة 0.75* قبل الباركود تضرب الكمية.
+    - مرتجعات بتعرف أقصى كمية ممكن ترجعها (المباع ناقص اللي رجع قبل كده)، وآجل باسم العميل مع كشف حساب
+      ودفعات.
+    - وردية بعُهدة تُفتح وتُقفل بالعدّ الفعلي، والنظام يحسب المتوقع ويوري الفرق زيادة أو عجز، وتقرير يومي
+      قابل للطباعة.
+    - عطارة بالجرام وشرائح سعر بالوزن، وأجهزة بسيريال وضمان مدة، وسجل لتغيير الأسعار يبيّن مين غيّر السعر
+      وامتى.
+    - البحث والبيع شغالين أوفلاين من كتالوج مخزّن على الجهاز، وفاتورة الأوفلاين تتزامن لوحدها لما الاتصال
+      يرجع.
+    en:
+    - Sale by barcode or name, with keyboard shortcuts (F1 barcode, F2 search, F3 cash, F5 credit, Esc
+      clears the cart); typing 0.75* before a barcode multiplies the quantity.
+    - Returns that know the maximum returnable quantity (sold minus already returned), and credit by customer
+      name with a statement and payments.
+    - A shift opened with a float and closed against the counted drawer, with the expected amount and
+      the difference either way, plus a printable daily report.
+    - Spices sold by the gram with weight price tiers, appliances tracked by serial with a warranty period,
+      and a price history that records who changed a price and when.
+    - Search and sale work offline from a catalogue stored on the device, and an offline sale syncs by
+      itself when the connection comes back.
+  hard:
+    ar:
+    - 'القواعد اللي مش ممكن تتكسر مكتوبة في قاعدة البيانات نفسها: trigger يمنع بيع أو مرتجع أو دفعة بره
+      وردية مفتوحة، وtrigger يمنع بيع أكتر من المخزون، وtrigger بيقارن المرتجع التراكمي بالمباع، وUNIQUE
+      على السيريال، وCHECK إن إجمالي الفاتورة = مجموع سطورها. الشاشة مش هي اللي بتحمي الأرقام.'
+    - الفلوس أعداد صحيحة بالقروش، والكميات بالألف من الوحدة. مفيش float في أي مكان، فمافيش قرش بيضيع في
+      التقريب.
+    - 'الفاتورة الأوفلاين بتحمل client_uuid، فإعادة إرسالها آمنة: السيرفر بيرجّع نفس الفاتورة بدل ما يعمل
+      واحدة تانية. ولو صنف اتباع أوفلاين وأكتر من كاشير باعوه في نفس الوقت، الفاتورة مش بتترفض: بتتسجل
+      بتسوية مخزون باسم الكاشير والتقرير بيوري العدد.'
+    - السيرفر بيرفض يقلع لو قاعدة البيانات على مساحة هتتمسح (نفس جهاز الجذر)، وزرع البيانات التجريبية
+      محتاج متغير صريح ومرفوض في الإنتاج، لأن قرص يقع مرة معناه محل بيخسر يومه.
+    en:
+    - 'The rules that cannot be broken live in the database itself: a trigger refuses a sale, return or
+      payment outside an open shift, another refuses selling more than the stock, another compares cumulative
+      returns against what was sold, a UNIQUE index holds the serial, and a CHECK keeps the invoice total
+      equal to its lines. The screen is not what protects the numbers.'
+    - Money is integer piasters and quantities are thousandths of a unit. There is no float anywhere,
+      so no piaster disappears into rounding.
+    - 'An offline sale carries a client_uuid, so resending it is safe: the server returns the same invoice
+      instead of making a second one. And if a line was sold offline while another cashier sold the same
+      stock, the sale is not rejected: it is recorded with a stock adjustment in that cashier''s name,
+      and the report shows how many.'
+    - The server refuses to boot when the database sits on a path that will be wiped (same root device),
+      and seeding demo data needs an explicit flag that production rejects, because a disk that vanishes
+      once means a shop loses its day.
+  outcome:
+    ar:
+    - نسخة منشورة تعمل الآن وفيها 70 صنفًا و3 عملاء كبيانات عرض.
+    - 'سويتا اختبار على السيناريو الحقيقي: 61 فحصًا و102 فحص، صفر فشل، شغّلتهما بنفسي على الالتزام 06883f5
+      قبل النشر.'
+    en:
+    - A deployed build that runs now, seeded with 70 products and 3 customers as demo data.
+    - 'Two test suites against the real scenario: 61 checks and 102 checks, zero failures, run by me at
+      commit 06883f5 before publishing.'

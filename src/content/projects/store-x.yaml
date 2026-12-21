@@ -1,0 +1,98 @@
+slug: store-x
+order: 3
+title:
+  ar: Store X
+  en: Store X
+kicker:
+  ar: متجر كامل
+  en: A whole store
+tagline:
+  ar: متجر لمحل ملابس وأحذية وإلكترونيات، عربي أولًا، ولوحة إدارة بتدير الطلبات والمخزون.
+  en: A store for a clothing, footwear and electronics shop, Arabic-first, with an admin panel that runs
+    orders and stock.
+year: '2026'
+role:
+  ar: تصميم وتنفيذ كامل
+  en: Design and build, solo
+status:
+  ar: يعمل الآن
+  en: Live
+stack:
+- Express 5
+- TypeScript
+- EJS
+- PostgreSQL
+- No build step
+links:
+- href: https://store-x-yegz.onrender.com/
+  label:
+    ar: افتح المتجر
+    en: Open the store
+  kind: live
+- href: https://github.com/Ramymohamed1/store-x
+  label:
+    ar: الكود
+    en: Code
+  kind: code
+shots:
+  desktop: store-x-desktop.webp
+  mobile: store-x-mobile.webp
+  alt:
+    ar: 'الصفحة الرئيسية للمتجر بالعربية: شريط تنقل وقسم رئيسي وصورة منتج'
+    en: 'The store''s Arabic home page: navigation, hero and a product image'
+  mobileAlt:
+    ar: نفس الصفحة على الموبايل
+    en: The same page on a phone
+  caption:
+    ar: المتجر المنشور بالعربية، لغته الافتراضية.
+    en: The deployed store in Arabic, its default language.
+sections:
+  problem:
+    ar:
+    - 'محل صغير بيبيع على فيسبوك: الطلبات في الرسائل، والمخزون في دفتر، والسعر بيتغيّر في التعليقات، ومفيش
+      طريقة يعرف بيها صاحب المحل إيه اللي بيتباع.'
+    en:
+    - 'A small shop selling through Facebook: orders in messages, stock in a notebook, prices changing
+      in the comments, and no way for the owner to see what actually sells.'
+  built:
+    ar:
+    - صفحات مبنية على الخادم بقوالب EJS على PostgreSQL، بلا إطار عمل في المتصفح وبلا خطوة بناء.
+    - أقسام وتصفية بسعر، وبحث، وصفحة منتج بمقاسات، وسلة محفوظة في قاعدة البيانات، وأكواد خصم.
+    - دفع عند الاستلام أو تحويل InstaPay برقم مرجعي، وتتبّع الطلب برقمه ورقم الهاتف.
+    - حسابات عملاء برقم موبايل مصري يُخزَّن بصيغة E.164، ومفضلة، وتقييم للمشتري وحده، واستعادة كلمة السر
+      بالبريد.
+    - لوحة إدارة للطلبات والمخزون والأصناف والأقسام والعملاء وأكواد الخصم.
+    en:
+    - Server-rendered pages from EJS templates on PostgreSQL, with no browser framework and no build step.
+    - Categories with a price filter, search, product pages with variants, a database-backed cart, and
+      discount codes.
+    - Cash on delivery or an InstaPay transfer with a reference number, and order lookup by order number
+      and phone.
+    - Customer accounts on an Egyptian mobile number stored in E.164, a saved wish list, ratings only
+      a buyer can leave, and password reset by email.
+    - An admin panel for orders, stock, products, categories, customers and coupons.
+  hard:
+    ar:
+    - العربية هي الأصل وبتضبط اتجاه الصفحة من أول عنصر، والإنجليزية بتتقرأ من نفس المحتوى مش من نسخة تانية
+      بتتحدّث لوحدها. ده اللي بيمنع النسختين إنهم يبعدوا عن بعض بعد شهر.
+    - رقم الموبايل بيتخزن موحّدًا (+201012345678) مهما كتبه العميل، لأن كل شيء بعد كده (الدخول، الطلب،
+      الاستعادة) بيعتمد على الرقم ده.
+    - 'التحقق برسالة SMS لسه مش موجود: محتاج بوابة مدفوعة ومعرّف مرسل معتمد. الحقل موجود، والمسار كله
+      بيمر من دالة واحدة، فإضافة الخطوة بعدين مش هتلمس أي شاشة.'
+    en:
+    - Arabic is the original and sets the page direction from the first element; English is read from
+      the same content rather than a second copy kept in step by hand. That is what stops the two versions
+      drifting apart after a month.
+    - The mobile number is stored in one canonical form (+201012345678) whatever the customer typed, because
+      everything after that (sign-in, orders, recovery) depends on that number.
+    - 'SMS verification is not there yet: it needs a paid gateway and an approved sender ID. The field
+      exists and the whole flow passes through one function, so adding the step later does not touch a
+      single screen.'
+  outcome:
+    ar:
+    - المتجر شغال على رابط عام، وبيتعرض فيه المنتجات والأقسام والسلة والدفع.
+    - لوحة الإدارة لسه على أنماطها القديمة، ونقلها لثيم المتجر خطوة قادمة ومكتوبة في المستودع.
+    en:
+    - The store runs at a public URL, with products, categories, cart and checkout working.
+    - The admin panel is still on its older stylesheet; porting it to the store theme is a next step and
+      is written down in the repository.

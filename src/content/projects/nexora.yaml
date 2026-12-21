@@ -1,0 +1,92 @@
+slug: nexora
+order: 4
+title:
+  ar: Nexora
+  en: Nexora
+kicker:
+  ar: منصة تعليمية
+  en: Learning platform
+tagline:
+  ar: منصة مهارات حاسوب تكيفية لمن هم بين 10 و18 سنة، مبنية على رسم بياني للمهارات وأدلة من سلوك المتعلّم.
+  en: An adaptive computer-skills platform for learners aged 10 to 18, built on a skill graph and evidence
+    from what the learner actually does.
+year: '2026'
+role:
+  ar: الخادم ونموذج البيانات، مع مطوّرين اثنين
+  en: Server and data model, with two other developers
+status:
+  ar: قيد البناء
+  en: In progress
+stack:
+- Express 5
+- TypeScript
+- PostgreSQL
+- Prisma
+- Redis
+- Docker
+- GitHub Actions
+links:
+- href: https://github.com/Ramymohamed1/Nexora
+  label:
+    ar: الكود
+    en: Code
+  kind: code
+noShotNote:
+  ar: مفيش نسخة منشورة، فمفيش صورة. المنصة لسه بتتبني.
+  en: No deployed build, so no screenshot. The platform is still being built.
+sections:
+  problem:
+    ar:
+    - 'مناهج الحاسوب للمراهقين بتدار بورقة وقلم: مفيش حد عارف الطالب أتقن أنهي مهارة فعلًا، ولا فين اتلخبط،
+      ولا إيه اللي يفعله بعد كده.'
+    en:
+    - 'Computer-skills curricula for teenagers run on paper: nobody knows which skill a student actually
+      mastered, where they got stuck, or what they should do next.'
+  built:
+    ar:
+    - 'رسم بياني للمهارات: مجالات وكفاءات ومهارات ومتطلبات سابقة، وأنشطة مرتبطة بكل مهارة.'
+    - أنشطة من أربعة أنواع (تدريب، اختبار، بديل، محاكاة) مع تلميحات ومفاهيم خاطئة شائعة لكل نشاط.
+    - محاولات المتعلّم بتتحول إلى إتقان لكل مهارة، ومنها توصيات وفجوات تعلّم.
+    - ربط ولي الأمر بكود يمر بثلاث خطوات (طلب الطالب، موافقة ولي الأمر، تأكيد الطالب)، واشتراكات وأحداث
+      دفع من Paymob.
+    - عقد OpenAPI مولَّد ومحفوظ في المستودع، وDocker Compose لـPostgreSQL وRedis، وتكامل مستمر يشغّل الترحيلات
+      والبذور على قاعدة حقيقية.
+    en:
+    - 'A skill graph: domains, competencies, skills and prerequisites, with activities attached to each
+      skill.'
+    - Four kinds of activity (practice, quiz, alternative, simulation), each with hints and the misconceptions
+      it is built to catch.
+    - A learner's attempts turn into mastery per skill, and from that into recommendations and learning
+      gaps.
+    - A parent link with a three-step code flow (student requests, parent approves, student confirms),
+      plus subscriptions and Paymob payment events.
+    - A generated OpenAPI contract checked into the repository, Docker Compose for PostgreSQL and Redis,
+      and CI that runs the migrations and seeds against a real database.
+  hard:
+    ar:
+    - مفاتيح الإجابات بتعيش جوّه حمولة النشاط نفسه، فلازم كل نقطة نهاية للطالب تشيلها قبل ما ترد. أي endpoint
+      جديد بينسى ده بيكشف الامتحان.
+    - 'قاعدة الوصول المدفوع مكتوبة مرة واحدة: اشتراك فعّال أو ملغي ولسه متجدد. والقاعدة إن التلميحات ممنوعة
+      على الاختبار والتشخيص والتحدي، قاعدة بترفضها قاعدة البيانات نفسها، مش الشاشة.'
+    - 'نموذج البيانات نفسه: 33 جدولًا مترابطًا (مهارات، متطلبات، محاولات، إتقان، توصيات، أولياء أمور،
+      اشتراكات، أحداث دفع، سجل تدقيق). أي تغيير في المهارات بيمس 33 مكانًا، فالمخطط هو التصميم.'
+    en:
+    - Answer keys live inside the activity payload itself, so every student-facing endpoint has to strip
+      them before it answers. Any new endpoint that forgets this leaks the quiz.
+    - 'The paid-access rule is written once: a subscription that is active or cancelled and still renewing.
+      And hints are forbidden on quizzes, diagnostics and challenges, a rule the database refuses, not
+      the screen.'
+    - 'The data model itself: 33 related tables (skills, prerequisites, attempts, mastery, recommendations,
+      parents, subscriptions, payment events, audit log). A change to how skills work touches all of them,
+      so the schema is the design.'
+  outcome:
+    ar:
+    - 'محتوى المنهج مبذور: مجال واحد، 3 كفاءات، 8 مهارات، 19 درسًا، 388 نشاطًا، 513 تلميحًا، 42 مفهومًا
+      خاطئًا.'
+    - 'بيانات عرض بحجم حقيقي: 5,000 طالب و4,359 ولي أمر و820 اشتراكًا و1,091 حدث دفع، كلها وهمية، وكلها
+      على example.com.'
+    en:
+    - 'The curriculum is seeded: 1 domain, 3 competencies, 8 skills, 19 lessons, 388 activities, 513 hints,
+      42 misconceptions.'
+    - 'Demo data at real scale: 5,000 students, 4,359 parents, 820 subscriptions and 1,091 payment events,
+      all fictional and all on example.com.'
