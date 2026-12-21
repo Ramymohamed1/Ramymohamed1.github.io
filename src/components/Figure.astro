@@ -1,6 +1,9 @@
 ---
 interface Props {
   src: string;
+  /** Optional responsive set, so a narrow screen does not fetch the full frame. */
+  srcset?: string;
+  sizes?: string;
   alt: string;
   caption?: string;
   width: number;
@@ -8,11 +11,13 @@ interface Props {
   narrow?: boolean;
 }
 
-const { src, alt, caption, width, height, narrow = false } = Astro.props;
+const { src, srcset, sizes, alt, caption, width, height, narrow = false } = Astro.props;
 ---
 <figure class:list={['shot', narrow && 'shot-narrow']}>
   <img
     src={src}
+    srcset={srcset}
+    sizes={sizes}
     alt={alt}
     width={width}
     height={height}

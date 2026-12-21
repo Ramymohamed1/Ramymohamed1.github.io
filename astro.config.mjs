@@ -9,7 +9,12 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://ramymohamed1.github.io',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: {
+    format: 'directory',
+    // The stylesheet is small enough to travel with the document, which removes
+    // the one render-blocking request the page had.
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar-EG', en: 'en-US' } },

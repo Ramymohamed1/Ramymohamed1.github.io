@@ -9,6 +9,7 @@ import { contact } from '../../data/home';
 import { site } from '../../data/site';
 import { ui } from '../../i18n/ui';
 import { projectPath, workPath } from '../../lib/routes';
+import { cardVariant, DESKTOP_SHOT } from '../../lib/images';
 import type { Lang } from '../../lib/i18n';
 
 interface Props {
@@ -70,10 +71,12 @@ const shot = data.shots;
         <>
           <Figure
             src={`/shots/${shot.desktop}`}
+            srcset={`/shots/${cardVariant(shot.desktop)} 800w, /shots/${shot.desktop} 1600w`}
+            sizes="(max-width: 900px) 100vw, 68rem"
             alt={shot.alt[lang]}
             caption={shot.caption[lang]}
-            width={1600}
-            height={1000}
+            width={DESKTOP_SHOT.width}
+            height={DESKTOP_SHOT.height}
           />
           <Figure
             src={`/shots/${shot.mobile}`}
