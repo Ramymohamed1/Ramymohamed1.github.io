@@ -24,6 +24,7 @@ export type UiStrings = {
   built: string;
   hard: string;
   outcome: string;
+  pagerLabel: string;
   previous: string;
   next: string;
   mobileCaption: string;
@@ -61,6 +62,7 @@ export const ui: Record<Lang, UiStrings> = {
     built: 'اللي بنيته',
     hard: 'أصعب جزء',
     outcome: 'النتيجة',
+    pagerLabel: 'التنقل بين الأعمال',
     previous: 'السابق',
     next: 'التالي',
     mobileCaption: 'نفس الشاشة على موبايل بعرض 390 بكسل.',
@@ -97,6 +99,7 @@ export const ui: Record<Lang, UiStrings> = {
     built: 'What I built',
     hard: 'The hard part',
     outcome: 'Outcome',
+    pagerLabel: 'Work navigation',
     previous: 'Previous',
     next: 'Next',
     mobileCaption: 'The same screen on a phone, 390 px wide.',

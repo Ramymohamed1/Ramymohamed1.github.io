@@ -98,7 +98,7 @@ const shot = data.shots;
 
     {data.privateNote && <p class="aside">{data.privateNote[lang]}</p>}
 
-    <nav class="pager" aria-label={strings.navLabel}>
+    <nav class="pager" aria-label={strings.pagerLabel}>
       {
         previous ? (
           <a class="pager-a" href={projectPath(lang, previous.data.slug)}>
