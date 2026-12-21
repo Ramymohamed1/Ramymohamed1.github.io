@@ -23,15 +23,29 @@ stack:
 - SQLite
 - Server-rendered views
 - node:test
-links: []
+links:
+- href: https://sinan-dental-demo.onrender.com
+  label:
+    ar: "الديمو الحي"
+    en: Open the live demo
+  kind: live
 privateNote:
   ar: المستودع خاص، والعيادة والأطباء والأسعار كلها بيانات وهمية للعرض. مفيش فلوس حقيقية ولا مزوّد دفع
     بيتواصل معاه.
   en: The repository is private. The clinic, doctors and prices are fictional demo data. No real money
     moves and no payment provider is contacted.
-noShotNote:
-  ar: مفيش نسخة منشورة، فمفيش صورة. النموذج بيشتغل محليًا بأمر واحد.
-  en: No deployed build, so no screenshot. The demo runs locally with one command.
+shots:
+  desktop: dental-desktop.webp
+  mobile: dental-mobile.webp
+  alt:
+    ar: "الصفحة الرئيسية لعيادة سنان: حجز موعد وخدمات الأسنان"
+    en: Sinan dental clinic home page with appointment booking and services
+  mobileAlt:
+    ar: "نفس الصفحة على الموبايل"
+    en: The same page on a phone
+  caption:
+    ar: "الديمو المنشور ببيانات وهمية ودفع تجريبي."
+    en: The published demo, with fictional data and sandbox payments.
 sections:
   problem:
     ar:

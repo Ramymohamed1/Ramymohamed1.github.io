@@ -9,6 +9,8 @@ export const site = {
   url: "https://ramymohamed1.github.io",
   email: "ramyelkot9@gmail.com",
   github: "https://github.com/Ramymohamed1",
+  whatsapp: "https://wa.me/201095943993",
+  whatsappDisplay: "01095943993",
   name: {
   "ar": "رامي محمد",
   "en": "Ramy Mohamed"
@@ -32,5 +34,6 @@ export const site = {
 export type Social = { label: string; href: string };
 
 export const socials: Social[] = [
-  { label: 'GitHub', href: site.github },
+  { label: 'WhatsApp', href: 'https://wa.me/201095943993' },
+    { label: 'GitHub', href: site.github },
 ];
