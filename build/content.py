@@ -7,12 +7,12 @@ SITE = {
     "github": "https://github.com/Ramymohamed1",
     "name": {"ar": "رامي محمد", "en": "Ramy Mohamed"},
     "title": {
-        "ar": "رامي محمد · مطوّر ويب متكامل",
-        "en": "Ramy Mohamed · full-stack web developer",
+        "ar": "رامي محمد · مطوّر باك إند وفول ستاك",
+        "en": "Ramy Mohamed · backend and full-stack developer",
     },
     "description": {
-        "ar": "أبني تطبيقات ويب عربية كاملة على Node.js وTypeScript وPostgreSQL: كاشير بقالة يعمل بلا إنترنت، وفواتير بـPDF عربي، ومتجر كامل، ومنصة تعليمية.",
-        "en": "I build complete Arabic web applications on Node.js, TypeScript and PostgreSQL: a grocery POS that sells offline, invoicing with Arabic PDFs, a full store, and a learning platform.",
+        "ar": "مطوّر باك إند وفول ستاك من المنصورة. أبني أنظمة كاملة على Node.js وTypeScript وPostgreSQL، من قاعدة البيانات والـAPI لحد آخر شاشة، والواجهات العربية والـRTL ميزة في الشغل.",
+        "en": "Backend and full-stack developer in Mansoura, Egypt. I build complete systems on Node.js, TypeScript and PostgreSQL, from the database and the API to the final screen, with Arabic-first interfaces done right.",
     },
 }
 
@@ -23,21 +23,21 @@ NAV = [
 ]
 
 HERO = {
-    "eyebrow": {"ar": "مطوّر ويب متكامل · المنصورة، مصر", "en": "Full-stack developer · Mansoura, Egypt"},
+    "eyebrow": {"ar": "مطوّر باك إند وفول ستاك · المنصورة، مصر", "en": "Backend and full-stack developer ·\u00a0Mansoura, Egypt"},
     "h1": {
-        "ar": "أبني التطبيقات العربية كاملة، من قاعدة البيانات إلى آخر حرف على الشاشة.",
-        "en": "I build Arabic applications end to end, from the database to the last letter on the screen.",
+        "ar": "أبني أنظمة كاملة، من قاعدة البيانات والـAPI لحد آخر شاشة.",
+        "en": "I build complete systems, from the database and the API to the final screen.",
     },
     "lead": {
-        "ar": "أعمل على Node.js وTypeScript وPostgreSQL. الأنظمة اللي تحت دي تُستخدم فعلًا: كاشير بيبيع في محل، وعيادة بتحجز بعربون، وفواتير بتطلع PDF عربي صح.",
-        "en": "I work in Node.js, TypeScript and PostgreSQL. The systems below are in use: a cashier that sells in a shop, a clinic that books with a deposit, and invoices that produce a correct Arabic PDF.",
+        "ar": "أشتغل على Node.js وTypeScript وPostgreSQL، وأبني الموديل والـAPI والشاشة اللي الناس بتستخدمها كل يوم. والواجهات العربية والـRTL ميزة في الشغل، مش تخصّص منفصل. والأنظمة اللي تحت دي شغّالة فعلًا: كاشير بيبيع في محل، وعيادة بتحجز بعربون، وفواتير بتطلع PDF عربي صح.",
+        "en": "I work in Node.js, TypeScript and PostgreSQL: the data model, the API, and the screen people use every day. Arabic-first interfaces and correct RTL are a strength I bring to that work, not a separate speciality. The systems below are running: a cashier selling in a shop, a clinic taking deposits, invoices that print a correct Arabic PDF.",
     },
     "cta_primary": {"ar": "شوف الأعمال", "en": "See the work"},
     "cta_secondary": {"ar": "كلمني", "en": "Get in touch"},
     "facts": [
         {"k": {"ar": "الموقع", "en": "Based in"}, "v": {"ar": "المنصورة، مصر", "en": "Mansoura, Egypt"}},
         {"k": {"ar": "الأساس", "en": "Core stack"}, "v": {"ar": "Node.js · TypeScript · PostgreSQL", "en": "Node.js · TypeScript · PostgreSQL"}},
-        {"k": {"ar": "التركيز", "en": "Focus"}, "v": {"ar": "واجهات عربية أصلية، واتجاه RTL صحيح", "en": "Arabic-first interfaces, correct RTL"}},
+        {"k": {"ar": "التركيز", "en": "Focus"}, "v": {"ar": "الـAPI وقاعدة البيانات، ونظام كامل من الأول للآخر", "en": "APIs and data models, systems end to end"}},
     ],
 }
 
@@ -59,8 +59,8 @@ SKILLS = {
     },
     "groups": [
         {
-            "name": {"ar": "الخادم", "en": "Server"},
-            "items": ["Node.js", "Express 5", "NestJS", "TypeScript", "Zod", "JWT"],
+            "name": {"ar": "الباك إند", "en": "Backend"},
+            "items": ["Node.js", "Express 5", "NestJS", "TypeScript", "REST APIs", "Zod", "JWT"],
         },
         {
             "name": {"ar": "البيانات", "en": "Data"},
@@ -68,7 +68,11 @@ SKILLS = {
         },
         {
             "name": {"ar": "الواجهة", "en": "Interface"},
-            "items": ["HTML / CSS", "EJS server rendering", "React", "Arabic type & RTL", "Service workers"],
+            "items": ["HTML / CSS", "EJS server rendering", "React", "Service workers"],
+        },
+        {
+            "name": {"ar": "الواجهات العربية", "en": "Arabic interfaces"},
+            "items": ["Arabic type & RTL", "Bilingual content, one source", "Arabic in PDF"],
         },
         {
             "name": {"ar": "التشغيل", "en": "Delivery"},
@@ -82,12 +86,12 @@ ABOUT = {
     "title": {"ar": "عني", "en": "About"},
     "paras": [
         {
-            "ar": "أنا رامي، مطوّر ويب من المنصورة. أشتغل على الجزء اللي الناس بتستخدمه فعلًا: قاعدة البيانات، والـAPI، والشاشة اللي الكاشير أو موظف الاستقبال بيقف قدامها طول اليوم.",
-            "en": "I am Ramy, a web developer in Mansoura. I work on the part people actually use: the database, the API, and the screen a cashier or a receptionist stands in front of all day.",
+            "ar": "أنا رامي، مطوّر باك إند وفول ستاك من المنصورة. شغلي بيبدأ من قاعدة البيانات والموديل، وبعدها الـAPI، وبعدها الشاشة اللي الكاشير أو موظف الاستقبال بيقف قدامها طول اليوم.",
+            "en": "I am Ramy, a backend and full-stack developer in Mansoura. My work starts with the database and the data model, then the API, then the screen a cashier or a receptionist stands in front of all day.",
         },
         {
-            "ar": "أغلب شغلي عربي أولًا. ده مش ترجمة واجهة إنجليزية: الواجهة العربية هي الأصل، والاتجاه من أول عنصر، والأرقام والمبالغ تُكتب بالشكل اللي المصري بيقراه، والفاتورة العربية لازم تطلع مرسومة صح في PDF لا يعرف العربية.",
-            "en": "Most of my work is Arabic-first. That is not an English interface translated: the Arabic interface is the original, the direction is set from the first element, numbers and amounts read the way an Egyptian reads them, and an Arabic invoice has to come out correctly drawn in a PDF format that knows nothing about Arabic.",
+            "ar": "والواجهات العربية هي اللي بتميّز الشغل: مش ترجمة لواجهة إنجليزية، لكن العربية هي الأصل، والاتجاه من أول عنصر، والأرقام والمبالغ تُكتب بالشكل اللي المصري بيقراه، والفاتورة العربية لازم تطلع مرسومة صح في PDF لا يعرف العربية.",
+            "en": "Arabic-first interfaces are what sets the work apart: not an English interface translated, but Arabic as the original, the direction set from the first element, numbers and amounts read the way an Egyptian reads them, and an Arabic invoice that has to come out correctly drawn in a PDF format that knows nothing about Arabic.",
         },
         {
             "ar": "وبكتب عربي وإنجليزي في نفس المنتج من غير نسختين تتباعدوا مع الوقت: محتوى واحد، وواجهتان.",

@@ -368,7 +368,7 @@ html[data-lang="ar"] .lead { line-height: 1.8; }
 /* ---------------------------------------------------------------- skills */
 .skills {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
   gap: var(--s-6) var(--s-6);
   margin: 0;
 }

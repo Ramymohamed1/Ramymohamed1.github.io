@@ -10,6 +10,7 @@ import content as C
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 URL = C.SITE["url"]
+ROLE = C.SITE["title"]["en"]  # "Ramy Mohamed · backend and full-stack developer"
 
 
 def esc(s):
@@ -58,7 +59,7 @@ def head(title, description, rel, canonical, og_title=None, og_desc=None, extra=
 <meta property="og:image" content="{URL}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ramy Mohamed · full-stack web developer">
+<meta property="og:image:alt" content="{esc(ROLE)}">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -161,17 +162,17 @@ def home():
         C.SITE["description"]["ar"],
         rel,
         URL + "/",
-        og_title="Ramy Mohamed · full-stack web developer",
+        og_title=ROLE,
         og_desc=C.SITE["description"]["en"],
         title_ar=C.SITE["title"]["ar"], title_en=C.SITE["title"]["en"],
         desc_ar=C.SITE["description"]["ar"], desc_en=C.SITE["description"]["en"],
         extra=(
             '<script type="application/ld+json">'
             '{"@context":"https://schema.org","@type":"Person","name":"Ramy Mohamed",'
-            '"alternateName":"رامي محمد","url":"' + URL + '/","jobTitle":"Full-stack web developer",'
+            '"alternateName":"رامي محمد","url":"' + URL + '/","jobTitle":"Backend and Full-Stack Developer",'
             '"address":{"@type":"PostalAddress","addressLocality":"Mansoura","addressCountry":"EG"},'
             '"sameAs":["' + C.SITE["github"] + '"],'
-            '"knowsAbout":["Node.js","TypeScript","PostgreSQL","Prisma","Express","NestJS","Arabic RTL interfaces"]}'
+            '"knowsAbout":["Node.js","TypeScript","PostgreSQL","REST APIs","Prisma","Express","NestJS","Arabic RTL interfaces"]}'
             "</script>\n"
         ),
     )
