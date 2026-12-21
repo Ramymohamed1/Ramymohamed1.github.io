@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ramymohamed1.github.io/sitemap-index.xml
+
+# Design previews: reachable by their URL only, never crawled or linked.
+Disallow: /preview/

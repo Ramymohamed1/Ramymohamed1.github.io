@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# A design preview, reachable by its URL only.
