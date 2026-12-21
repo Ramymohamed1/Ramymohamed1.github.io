@@ -14,12 +14,12 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(strings.emailS
 ---
 <p class="contact-lead">{contact.lead[lang]}</p>
 <div class="contact-links">
-  <a class="big-link" href={mailto}>
+  <a class="big" href={mailto}>
     <span class="mono">{contact.emailLabel[lang]}</span>
-    <span class="big-link-v">{site.email}</span>
+    <span class="v">{site.email}</span>
   </a>
-  <a class="big-link" href={site.github} rel="me noopener">
+  <a class="big" href={site.github} rel="me noopener">
     <span class="mono">{contact.githubLabel[lang]}</span>
-    <span class="big-link-v">github.com/Ramymohamed1</span>
+    <span class="v">github.com/Ramymohamed1</span>
   </a>
 </div>

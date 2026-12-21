@@ -12,8 +12,8 @@ const { lang } = Astro.props;
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>{hero.eyebrow[lang]}</p>
-    <h1>{hero.headline[lang]}</h1>
-    <p class="lead">{hero.lead[lang]}</p>
+    <h1 class="hero-h">{hero.headline[lang]}</h1>
+    <p class="hero-lead">{hero.lead[lang]}</p>
     <div class="cta-row">
       <a class="btn" href={sectionAnchor(lang, 'work')}>
         {hero.primaryCta[lang]}
@@ -25,15 +25,15 @@ const { lang } = Astro.props;
       </a>
       <a class="btn btn-ghost" href={sectionAnchor(lang, 'contact')}>{hero.secondaryCta[lang]}</a>
     </div>
-    <dl class="facts">
+    <ul class="facts">
       {
         hero.facts.map((fact) => (
-          <div>
-            <dt class="mono">{fact.k[lang]}</dt>
-            <dd>{fact.v[lang]}</dd>
-          </div>
+          <li>
+            <span class="mono">{fact.k[lang]}</span>
+            <b>{fact.v[lang]}</b>
+          </li>
         ))
       }
-    </dl>
+    </ul>
   </div>
 </section>

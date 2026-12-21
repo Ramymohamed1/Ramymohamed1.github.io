@@ -1,0 +1,176 @@
+/* Direction C, "Blueprint": technical, measured, systems-first. Grey paper
+   with a drawn grid, ink rules, signal orange, mono labels, step motion. */
+:root {
+  --bg: #e9e7e0;
+  --bg-2: #e0ddd4;
+  --ink: #0b0c0e;
+  --ink-2: #4a4f57;
+  --line: #b8b4a9;
+  --accent: #e24a1a;
+  --accent-2: #0e7c6b;
+  --r: 0;
+  --r-img: 0;
+  --wrap: 78rem;
+  --h1: clamp(1.95rem, 4.6vw, 3.5rem);
+  --h2: clamp(1.35rem, 2.6vw, 2.1rem);
+  --h3: clamp(1.15rem, 1.8vw, 1.5rem);
+  --mono: 0.68rem;
+  --track: 0.2em;
+  --dur: 380ms;
+  --ease: steps(4, end);
+  --rise: 0.6rem;
+  --blur: 0px;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 100% 4.5rem, 4.5rem 100%;
+  background-position: center top;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(233, 231, 224, 0.92), rgba(233, 231, 224, 0.6));
+  z-index: -1;
+}
+
+.bar {
+  background: var(--bg);
+  border-block-end: 2px solid var(--ink);
+}
+
+.brand {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.hero {
+  background: none;
+  border-block-end: 2px solid var(--ink);
+}
+
+.hero-h {
+  line-height: 1.14;
+  letter-spacing: 0;
+  max-width: 26ch;
+}
+
+.eyebrow {
+  border-block-end: 1px solid var(--ink);
+  padding-block-end: 0.6rem;
+  letter-spacing: 0.24em;
+}
+
+.btn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+  font-family: "Plex Mono", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.facts {
+  border-block-start: 2px solid var(--ink);
+}
+
+.nums li {
+  border-block-start: 2px solid var(--ink);
+}
+
+.nums b {
+  color: var(--accent);
+  font-family: "Plex Mono", monospace;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+
+.card {
+  border-block-start: 2px solid var(--ink);
+  padding-block-start: 0.9rem;
+}
+
+.card-meta span:first-child {
+  color: var(--accent);
+}
+
+.card-fig {
+  border: 0;
+  border-block: 1px solid var(--line);
+}
+
+.card-fig img {
+  aspect-ratio: 16 / 7;
+}
+
+.card-links {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 0.4rem;
+}
+
+.link {
+  border-block-end: 0;
+  color: var(--accent);
+  font-family: "Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.link-code {
+  color: var(--ink-2);
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-areas:
+      "head fig"
+      "tag fig"
+      "links fig";
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    align-content: start;
+  }
+  .card-head {
+    grid-area: head;
+  }
+  .card-fig {
+    grid-area: fig;
+  }
+  .card-tag {
+    grid-area: tag;
+  }
+  .card-links {
+    grid-area: links;
+    align-self: end;
+  }
+  .card-fig img {
+    aspect-ratio: 16 / 9;
+  }
+}

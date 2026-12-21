@@ -1,5 +1,5 @@
 ---
-import { skills } from '../data/home';
+import { proof } from '../data/home';
 import type { Lang } from '../lib/i18n';
 
 interface Props {
@@ -8,9 +8,19 @@ interface Props {
 
 const { lang } = Astro.props;
 ---
-<dl class="skills">
+<ul class="nums">
   {
-    skills.groups.map((group) => (
+    proof.numbers.map((item) => (
+      <li>
+        <b>{item.value}</b>
+        <span>{item.label[lang]}</span>
+      </li>
+    ))
+  }
+</ul>
+<dl class="groups">
+  {
+    proof.groups.map((group) => (
       <div>
         <dt>{group.name[lang]}</dt>
         <dd>

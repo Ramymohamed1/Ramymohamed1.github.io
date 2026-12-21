@@ -64,8 +64,9 @@ sections:
       the problem, not either one.'
   outcome:
     ar:
-    - المستودع نسخة من مشروع الفريق (رخصة MIT)، وفيه ثلاثة التزامات بتاعتي موثّقة بروابط.
+    - المستودع نسخة من مشروع الفريق (رخصة Apache 2.0)، وفيه ثلاثة التزامات بتاعتي موثّقة بروابط.
     - المشروع بيشتغل على PostgreSQL وRedis، وبيتحقق من الهاتف بـTwilio.
     en:
-    - The repository is a fork of the team project (MIT), carrying my three commits with links to each.
+    - The repository is a fork of the team project (Apache 2.0), carrying my three commits with links
+      to each.
     - The project runs on PostgreSQL and Redis, and verifies phones through Twilio.

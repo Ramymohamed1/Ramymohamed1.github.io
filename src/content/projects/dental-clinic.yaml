@@ -23,15 +23,17 @@ stack:
 - SQLite
 - Server-rendered views
 - node:test
-links: []
+links:
+- href: https://sinan-dental-demo.onrender.com/
+  label:
+    ar: افتح العيادة
+    en: Open the clinic
+  kind: live
 privateNote:
   ar: المستودع خاص، والعيادة والأطباء والأسعار كلها بيانات وهمية للعرض. مفيش فلوس حقيقية ولا مزوّد دفع
     بيتواصل معاه.
   en: The repository is private. The clinic, doctors and prices are fictional demo data. No real money
     moves and no payment provider is contacted.
-noShotNote:
-  ar: مفيش نسخة منشورة، فمفيش صورة. النموذج بيشتغل محليًا بأمر واحد.
-  en: No deployed build, so no screenshot. The demo runs locally with one command.
 sections:
   problem:
     ar:
@@ -69,7 +71,7 @@ sections:
       المرساة، فمفيش حد بيحوّل إلغاء متأخر إلى استرداد كامل بتأجيله شهر.
     - الفتحة بتتاخد في نفس المعاملة اللي بتحرر القديمة، فإعادة الجدولة اللي بتفشل بتسيب الحجز الأصلي سليم.
       والشبكة بخطوة 30 دقيقة، والخدمة اللي مدتها 45 دقيقة بتاخد خليتين وتهدر 15.
-    - 'كود الحجز من مولّد أرقام عشوائية آمن (32^8 احتمالًا)، والكود لوحده مش كفاية: إدارة الحجز محتاجة
+    - 'كود الحجز من مولّد أرقام عشوائية آمن (⁦32^8⁩ احتمالًا)، والكود لوحده مش كفاية: إدارة الحجز محتاجة
       رقم الهاتف معاه. وبيانات المريض بتتحفظ على الحجز لحد ما العربون يتأكد، فمحدش يقدر يعرف إن رقمًا
       ما مسجل عند العيادة بمجرد إنه كتبه.'
     en:
@@ -92,3 +94,23 @@ sections:
     en:
     - 'A complete working demo: booking, deposit, agenda, patient file and rescheduling.'
     - '39 tests over the sensitive logic: slots, concurrency, deposit states, refund rules and hardening.'
+note:
+  ar: العيادة والأطباء والأسعار كلها بيانات وهمية للعرض، ومفيش فلوس حقيقية ولا مزوّد دفع بيتواصل معاه.
+  en: The clinic, the doctors and the prices are fictional demo data. No real money moves and no payment
+    provider is contacted.
+shots:
+  desktop: dental-desktop.webp
+  mobile: dental-mobile.webp
+  extra: dental-booking.webp
+  alt:
+    ar: 'الصفحة الرئيسية للعيادة: العنوان، وأقرب ميعاد فاضي، وأرقام العيادة.'
+    en: 'The clinic home page: the headline, the nearest free slot and the clinic numbers.'
+  mobileAlt:
+    ar: الصفحة الرئيسية على موبايل بعرض 390 بكسل.
+    en: The home page on a 390 px phone.
+  extraAlt:
+    ar: 'صفحة الحجز: الخدمة والطبيب والوقت المتاح.'
+    en: 'The booking page: service, doctor and available time.'
+  caption:
+    ar: الصفحة الرئيسية، وصفحة الحجز في الصورة اللي بعدها.
+    en: The home page, and the booking page in the next frame.

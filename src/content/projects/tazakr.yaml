@@ -37,15 +37,14 @@ shots:
   desktop: tazakr-desktop.webp
   mobile: tazakr-mobile.webp
   alt:
-    ar: 'الشاشة الرئيسية: الذكر القادم، ومواقيت الصلاة للمنصورة، وبطاقات الأذكار والورد'
-    en: 'The home screen: the next dhikr, prayer times for Mansoura, and cards for adhkar and the daily
-      portion'
+    ar: 'الشاشة الرئيسية: الذكر القادم، ومواقيت الصلاة للمنصورة، وورد القرآن.'
+    en: 'The home screen: the next dhikr, prayer times for Al Mansurah, and the daily Quran portion.'
   mobileAlt:
-    ar: الشاشة الرئيسية على الموبايل
-    en: The home screen on a phone
+    ar: الشاشة الرئيسية على موبايل بعرض 390 بكسل.
+    en: The home screen on a 390 px phone.
   caption:
-    ar: الشاشة الرئيسية بعد اختيار المنصورة، والمواقيت محسوبة على الجهاز.
-    en: The home screen after choosing Mansoura, with prayer times computed on the device.
+    ar: التطبيق بعد اختيار المنصورة.
+    en: The app after choosing Al Mansurah.
 sections:
   problem:
     ar:

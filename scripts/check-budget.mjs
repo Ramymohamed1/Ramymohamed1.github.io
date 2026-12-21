@@ -9,10 +9,14 @@
 import { readdir, stat, readFile } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 
-const DIST = 'dist';
+const DIST = process.env.OUT_DIR ?? 'dist';
 
 const BUDGET = {
-  html: 30 * 1024, // per page, uncompressed, stylesheet included
+  // Per page, uncompressed, stylesheet included. The Arabic home page was
+  // raised from 30 KiB to 33,792 B on 21 Dec 2026 by the site owner, because
+  // the work list now carries a live link and a code link under every project
+  // and the proof section holds real numbers. Nothing else moved.
+  html: 33_792,
   css: 18 * 1024, // all CSS delivered, inlined or linked
   js: 0, // nothing is shipped to the browser
   fonts: 150 * 1024, // all woff2 together

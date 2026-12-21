@@ -1,0 +1,87 @@
+/* Direction A, "Midnight": dark, cinematic, quiet. Brass on near-black,
+   large type, cards that hold in place while the next one arrives. */
+:root {
+  --bg: #0a0b0d;
+  --bg-2: #111318;
+  --ink: #f2ede4;
+  --ink-2: #a7a29a;
+  --line: #23262c;
+  --accent: #d9a94c;
+  --accent-2: #7c93ff;
+  --wrap: 70rem;
+  --sec-y: clamp(3.5rem, 9vw, 8.5rem);
+  --h1: clamp(2.6rem, 7.4vw, 6rem);
+  --dur: 1000ms;
+  --rise: 2.6rem;
+  --blur: 6px;
+}
+
+.hero {
+  background:
+    radial-gradient(60rem 30rem at 78% -10%, rgba(217, 169, 76, 0.13), transparent 70%),
+    radial-gradient(40rem 24rem at 12% 0%, rgba(124, 147, 255, 0.08), transparent 70%);
+}
+
+.hero-h {
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  letter-spacing: 0.22em;
+}
+
+.card-fig img {
+  aspect-ratio: 16 / 9;
+}
+
+.card h3 {
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+}
+
+.nums b {
+  color: var(--accent);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.big .v {
+  font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+}
+
+/* The pinned stack: each card holds under the bar while the next one comes
+   up over it. Only where there is room and where scroll-driven animations
+   exist, so a small screen or an older browser gets the ordinary flow. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1000px) {
+    .cards {
+      gap: 0;
+    }
+    .card {
+      position: sticky;
+      top: 5rem;
+      background: var(--bg);
+      padding-block: 1.25rem 2.5rem;
+    }
+    .card-fig img {
+      height: 52vh;
+      width: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    @keyframes settle {
+      from {
+        opacity: 0;
+        transform: translateY(4rem) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    .card {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}

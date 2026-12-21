@@ -9,16 +9,19 @@ interface Props {
   description: string;
   /** Both languages exist for this page: emit hreflang pairs. */
   translated?: boolean;
-  /** Keep the page out of search results (the 404 page). */
+  /** Keep the page out of search results (the 404 page, and any preview). */
   noindex?: boolean;
+  /** A preview build is noindex and nofollow: it must not be crawled at all. */
+  nofollow?: boolean;
 }
 
-const { lang, title, description, translated = true, noindex = false } = Astro.props;
+const { lang, title, description, translated = true, noindex = false, nofollow = false } = Astro.props;
 
 const path = Astro.url.pathname;
 const canonical = absoluteUrl(path);
-const alternates = translated ? alternatesFor(path) : [];
+const alternates = translated && !noindex ? alternatesFor(path) : [];
 const ogImage = absoluteUrl(site.ogImage);
+const robots = noindex ? (nofollow ? 'noindex, nofollow' : 'noindex, follow') : '';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -44,8 +47,8 @@ const structuredData = {
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, follow" />}
+{!noindex && <link rel="canonical" href={canonical} />}
+{robots && <meta name="robots" content={robots} />}
 {
   alternates.map((alternate) => (
     <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />

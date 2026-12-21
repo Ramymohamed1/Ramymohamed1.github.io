@@ -3,10 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../Hero.astro';
 import SectionHead from '../SectionHead.astro';
 import WorkList from '../WorkList.astro';
-import Skills from '../Skills.astro';
-import About from '../About.astro';
+import Proof from '../Proof.astro';
 import ContactBlock from '../ContactBlock.astro';
-import { about, contact, skills, workHead } from '../../data/home';
+import { contact, proof, workHead } from '../../data/home';
 import { site } from '../../data/site';
 import type { Lang } from '../../lib/i18n';
 
@@ -31,22 +30,15 @@ const { lang } = Astro.props;
     </div>
   </section>
 
-  <section class="sec" id="skills" aria-labelledby="skills-title">
+  <section class="sec" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
       <SectionHead
-        id="skills-title"
-        index={skills.index[lang]}
-        title={skills.title[lang]}
-        lead={skills.lead[lang]}
+        id="proof-title"
+        index={proof.index[lang]}
+        title={proof.title[lang]}
+        lead={proof.lead[lang]}
       />
-      <Skills lang={lang} />
-    </div>
-  </section>
-
-  <section class="sec" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <SectionHead id="about-title" index={about.index[lang]} title={about.title[lang]} />
-      <About lang={lang} />
+      <Proof lang={lang} />
     </div>
   </section>
 

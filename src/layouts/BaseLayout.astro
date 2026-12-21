@@ -1,5 +1,8 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
+import '../styles/direction.css';
+import '../styles/motion.css';
 import Seo from '../components/Seo.astro';
 import Nav from '../components/Nav.astro';
 import SkipLink from '../components/SkipLink.astro';
@@ -20,13 +23,22 @@ interface Props {
 
 const { lang, title, description, translated = true, noindex = false, navPath } = Astro.props;
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
+// A preview build must never be indexed, and it must not lead anywhere else.
+const preview = import.meta.env.PREVIEW === '1';
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo lang={lang} title={title} description={description} translated={translated} noindex={noindex} />
+    <Seo
+      lang={lang}
+      title={title}
+      description={description}
+      translated={translated}
+      noindex={noindex || preview}
+      nofollow={preview}
+    />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* The two faces used above the fold, preloaded. The Arabic subset is only
         fetched by the Arabic pages. */}

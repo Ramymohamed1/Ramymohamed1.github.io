@@ -37,15 +37,20 @@ links:
 shots:
   desktop: store-x-desktop.webp
   mobile: store-x-mobile.webp
+  extra: store-x-home.webp
   alt:
-    ar: 'الصفحة الرئيسية للمتجر بالعربية: شريط تنقل وقسم رئيسي وصورة منتج'
-    en: 'The store''s Arabic home page: navigation, hero and a product image'
+    ar: 'صفحة منتج في المتجر: جاكيت جينز بصورته وسعره 1,250 جنيهًا وزر الإضافة للسلة، واسم المتجر في الشريط.'
+    en: 'A product page: the denim jacket with its photo, the 1,250 EGP price and an add-to-cart button,
+      with the store name in the bar.'
   mobileAlt:
-    ar: نفس الصفحة على الموبايل
-    en: The same page on a phone
+    ar: 'صفحة المنتج على موبايل: الصورة والسعر وزر الإضافة للسلة.'
+    en: 'The product page on a phone: photo, price, add to cart.'
+  extraAlt:
+    ar: 'الصفحة الرئيسية للمتجر: اسم Store X في الأعلى وثلاثة منتجات في الواجهة.'
+    en: 'The store home page: the Store X name at the top and three products in the hero.'
   caption:
-    ar: المتجر المنشور بالعربية، لغته الافتراضية.
-    en: The deployed store in Arabic, its default language.
+    ar: صفحة المنتج، والصفحة الرئيسية في الصورة اللي بعدها.
+    en: The product page, and the home page in the next frame.
 sections:
   problem:
     ar:

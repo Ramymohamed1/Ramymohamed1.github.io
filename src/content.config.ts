@@ -12,6 +12,9 @@ const localizedLines = z.object({
 const shots = z.object({
   desktop: z.string().min(1),
   mobile: z.string().min(1),
+  /** A second desktop frame, when one screen cannot carry the whole claim. */
+  extra: z.string().min(1).optional(),
+  extraAlt: localized.optional(),
   alt: localized,
   mobileAlt: localized,
   caption: localized,

@@ -5,23 +5,30 @@ import sitemap from '@astrojs/sitemap';
 /**
  * Arabic is the default locale and is served from the root; English is served
  * from /en/. Output is fully static, which is what GitHub Pages serves.
+ *
+ * Three environment knobs, all defaulted to the live site:
+ *   OUT_DIR   where the build lands (dist, dist-dark, ...)
+ *   SITE_URL  the canonical origin, so a preview build points at itself
+ *   PREVIEW   "1" marks every page noindex,nofollow and drops the sitemap
  */
+const preview = process.env.PREVIEW === '1';
+
 export default defineConfig({
-  site: 'https://ramymohamed1.github.io',
+  site: process.env.SITE_URL ?? 'https://ramymohamed1.github.io',
   trailingSlash: 'always',
   build: {
     format: 'directory',
-    // The stylesheet is small enough to travel with the document, which removes
-    // the one render-blocking request the page had.
     inlineStylesheets: 'always',
   },
-  integrations: [
-    sitemap({
-      i18n: { defaultLocale: 'ar', locales: { ar: 'ar-EG', en: 'en-US' } },
-      // The 404 page is not a document anyone should land on from a search.
-      filter: (page) => !page.includes('/404'),
-    }),
-  ],
+  outDir: process.env.OUT_DIR ?? 'dist',
+  integrations: preview
+    ? []
+    : [
+        sitemap({
+          i18n: { defaultLocale: 'ar', locales: { ar: 'ar-EG', en: 'en-US' } },
+          filter: (page) => !page.includes('/404'),
+        }),
+      ],
   i18n: {
     defaultLocale: 'ar',
     locales: ['ar', 'en'],

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { projectPath } from '../lib/routes';
 import { cardVariant, CARD_SHOT } from '../lib/images';
+import { ui } from '../i18n/ui';
 import type { Lang } from '../lib/i18n';
 
 interface Props {
@@ -11,41 +12,61 @@ interface Props {
 
 const { project, lang } = Astro.props;
 const { data } = project;
+const strings = ui[lang];
 const number = String(data.order).padStart(2, '0');
 const shot = data.shots;
+const live = data.links.find((link) => link.kind === 'live');
+const code = data.links.find((link) => link.kind === 'code');
+const href = projectPath(lang, data.slug);
 ---
 <li class="card">
-  <a class="card-link" href={projectPath(lang, data.slug)}>
-    <div class="card-body">
-      <p class="card-meta mono">
-        <span>{number}</span>
-        <span>{data.kicker[lang]}</span>
-        <span>{data.year}</span>
-      </p>
-      <h3>{data.title[lang]}</h3>
-      <p class="card-tag">{data.tagline[lang]}</p>
-      <p class="chips">{data.stack.map((item) => <span>{item}</span>)}</p>
-    </div>
-    <div class="card-shot">
-      {
-        shot ? (
-          <img
-            src={`/shots/${cardVariant(shot.desktop)}`}
-            srcset={`/shots/${cardVariant(shot.desktop)} 800w, /shots/${shot.desktop} 1600w`}
-            sizes="(max-width: 900px) 100vw, 26rem"
-            alt={shot.alt[lang]}
-            width={CARD_SHOT.width}
-            height={CARD_SHOT.height}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <div class="card-shot-type">
-            <span class="mono">{number}</span>
-            <span class="type-label">{data.kicker[lang]}</span>
-          </div>
-        )
-      }
-    </div>
-  </a>
+  <div class="card-head">
+    <p class="card-meta mono">
+      <span>{number}</span>
+      <span>{data.kicker[lang]}</span>
+      <span>{data.year}</span>
+    </p>
+    <h3><a href={href}>{data.title[lang]}</a></h3>
+  </div>
+  {
+    shot ? (
+      <a class="card-fig" href={href} tabindex="-1" aria-hidden="true">
+        <img
+          src={`/shots/${cardVariant(shot.desktop)}`}
+          srcset={`/shots/${cardVariant(shot.desktop)} 800w, /shots/${shot.desktop} 1600w`}
+          sizes="(max-width: 900px) 100vw, 40rem"
+          alt=""
+          width={CARD_SHOT.width}
+          height={CARD_SHOT.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    ) : (
+      <div class="card-fig card-type" aria-hidden="true">
+        <b>{number}</b>
+        <span class="mono">{data.kicker[lang]}</span>
+      </div>
+    )
+  }
+  <p class="card-tag">{data.tagline[lang]}</p>
+  <p class="card-links">
+    {
+      live && (
+        <a class="link" href={live.href} rel="noopener noreferrer">
+          {live.label[lang]}
+        </a>
+      )
+    }
+    {
+      code ? (
+        <a class="link link-code" href={code.href} rel="noopener noreferrer">
+          {strings.code}
+        </a>
+      ) : (
+        data.privateNote && <span class="link link-code link-muted">{strings.codeOnRequest}</span>
+      )
+    }
+    {!live && <span class="link link-code link-muted">{data.status[lang]}</span>}
+  </p>
 </li>

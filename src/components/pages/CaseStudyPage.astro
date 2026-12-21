@@ -37,6 +37,19 @@ const shot = data.shots;
     <h1 class="case-h1">{data.title[lang]}</h1>
     <p class="case-tag">{data.tagline[lang]}</p>
 
+    {/* The links sit under the title: what it is, then where to open it. */}
+    {
+      data.links.length > 0 && (
+        <p class="case-links">
+          {data.links.map((link) => (
+            <a href={link.href} rel="noopener noreferrer">
+              {link.label[lang]}
+            </a>
+          ))}
+        </p>
+      )
+    }
+
     <dl class="case-meta">
       <div>
         <dt class="mono">{strings.role}</dt>
@@ -50,21 +63,10 @@ const shot = data.shots;
         <dt class="mono">{strings.stack}</dt>
         <dd>{data.stack.join(' · ')}</dd>
       </div>
-      {
-        data.links.length > 0 && (
-          <div>
-            <dt class="mono">{strings.links}</dt>
-            <dd class="case-links">
-              {data.links.map((link) => (
-                <a href={link.href} rel="noopener noreferrer">
-                  {link.label[lang]}
-                </a>
-              ))}
-            </dd>
-          </div>
-        )
-      }
     </dl>
+
+    {/* The caveat belongs above the screenshots, not after the story. */}
+    {data.note && <p class="note">{data.note[lang]}</p>}
 
     {
       shot ? (
@@ -86,13 +88,19 @@ const shot = data.shots;
             height={1688}
             narrow
           />
+          {shot.extra && (
+            <Figure
+              src={`/shots/${shot.extra}`}
+              alt={shot.extraAlt ? shot.extraAlt[lang] : shot.alt[lang]}
+              width={DESKTOP_SHOT.width}
+              height={DESKTOP_SHOT.height}
+            />
+          )}
         </>
       ) : (
         data.noShotNote && <p class="no-shot">{data.noShotNote[lang]}</p>
       )
     }
-
-    {data.note && <p class="note">{data.note[lang]}</p>}
 
     <CaseStudySection title={strings.problem} items={data.sections.problem[lang]} variant="prose" />
     <CaseStudySection title={strings.built} items={data.sections.built[lang]} />

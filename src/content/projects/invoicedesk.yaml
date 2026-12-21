@@ -46,14 +46,14 @@ shots:
   desktop: invoicedesk-desktop.webp
   mobile: invoicedesk-mobile.webp
   alt:
-    ar: 'صفحة فاتورة عامة: بيانات النشاط والعميل والبنود والإجمالي'
-    en: 'A public invoice page: business details, client, line items and total'
+    ar: 'صفحة فاتورة عامة بالعربية: بيانات النشاط والعميل والبنود والإجمالي 1,738 دولارًا.'
+    en: 'The public invoice page in Arabic: the business, the client, the line items and a 1,738 USD total.'
   mobileAlt:
-    ar: صفحة الفاتورة على الموبايل
-    en: The invoice page on a phone
+    ar: الفاتورة العامة على موبايل بعرض 390 بكسل.
+    en: The public invoice on a 390 px phone.
   caption:
-    ar: الرابط العام لفاتورة INV-0002، مفتوح من غير تسجيل دخول.
-    en: The public link for invoice INV-0002, opened without signing in.
+    ar: الفاتورة العامة اللي بيفتحها العميل بلا حساب.
+    en: The public invoice a client opens without an account.
 sections:
   problem:
     ar:

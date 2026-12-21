@@ -1,0 +1,83 @@
+/* Motion. Every rule here adds an entrance to an element that is already
+   visible without it: with animation off, with a browser that has no
+   scroll-driven timelines, or with reduced motion set, the page is complete.
+   Only transform, opacity and filter are animated, so nothing reflows. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise));
+      filter: blur(var(--blur));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  @keyframes zoom {
+    from {
+      transform: scale(1.07);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes wipe {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .eyebrow,
+  .hero-h,
+  .hero-lead,
+  .cta-row,
+  .facts {
+    animation: rise var(--dur) var(--ease) both;
+  }
+  .hero-h {
+    animation-delay: 90ms;
+  }
+  .hero-lead {
+    animation-delay: 180ms;
+  }
+  .cta-row {
+    animation-delay: 260ms;
+  }
+  .facts {
+    animation-delay: 340ms;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sec-head,
+    .card,
+    .nums li,
+    .groups div,
+    .contact-lead,
+    .contact-links,
+    .case-sec,
+    .shot,
+    .pager {
+      animation: rise var(--dur) var(--ease) both;
+      animation-timeline: view();
+      animation-range: entry 6% entry 52%;
+    }
+    /* The screenshot moves inside its own frame as the card crosses the
+       viewport: the pinned-card idea done with card-sized images. */
+    .card-fig img,
+    .shot img {
+      animation: zoom linear both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 92%;
+    }
+    .groups div {
+      animation-range: entry 10% entry 60%;
+    }
+  }
+}
