@@ -1,46 +1,56 @@
-# Portfolio
+# ramymohamed1.github.io
 
-One page, Arabic and English, no build step. Open `index.html` in a browser and it runs.
+The portfolio. Static HTML, one stylesheet, one small script. No framework, no build step needed to view it: open `index.html` and it runs.
 
-## Files
+Live at **<https://ramymohamed1.github.io/>**.
 
-- `projects.js` — **the work list.** One entry per project, and the page renders from it. This is the only file to edit when a project is added or finished.
-- `index.html` — the copy that is not a project: hero, stack, contact.
-- `styles.css` — design tokens first (`:root`), then layout; the `@font-face` block at the top is generated from Google Fonts and the files are self-hosted here
-- `main.js` — the language switch, and the renderer that builds the cards from `projects.js`
-- the `*.woff2` files next to it — IBM Plex Sans Arabic and IBM Plex Mono, served from this repo
-- `favicon.svg`, `og.png`
+## What is here
 
-## Adding a project
-
-1. Open `projects.js` and copy an existing entry.
-2. Change `name`, `what`, `hard`, `tech` and `links`. `name`, `what`, `hard` and every link label take either a string or `{ ar, en }`.
-3. Leave `published: true` and put the live link in `links` first, the repo link second.
-
-The card is numbered and placed where the entry sits in the array, so the order in the file is the order on the page. Nothing else changes and there is nothing to rebuild.
-
-`published: false` keeps an entry in the file but off the page: it is how something with no public link yet waits. Set it to `true` and add the link when the URL exists. Do not publish a card whose link does not resolve — a 404 on this page is worse than one project fewer.
-
-## Publishing
-
-This is set up to live at a GitHub Pages user site:
-
-1. Create a public repository named `Ramymohamed1.github.io` (exactly that, it becomes the root of the domain).
-2. Push these files to the `main` branch.
-3. Settings → Pages → Source: deploy from branch `main`, folder `/ (root)`.
-
-It then serves at <https://ramymohamed1.github.io/>. No Actions, no Jekyll config, no `_` folders, so nothing to configure.
-
-Any other repo name works too; the URL just gains a path segment (`/repo-name/`).
+| Path | What it is |
+| --- | --- |
+| `index.html` | The home page: hero, the seven case studies, stack, about, contact. |
+| `work/*.html` | One page per project: the problem, what was built, the hardest part, the outcome. |
+| `styles.css` | Design tokens first (`:root`), then layout. Every colour, size and space is a variable. |
+| `main.js` | The Arabic/English switch. Nothing else. |
+| `assets/shots/*.webp` | Screenshots of the running apps, desktop (1440 wide) and phone (390 wide). |
+| `build/` | The generator that writes the HTML from `build/content.py`, and the content itself. |
+| `*.woff2` | IBM Plex Sans Arabic and IBM Plex Mono, served from this repository. |
+| `og.png`, `og.html` | The Open Graph image, and the page it was rendered from. |
 
 ## Editing
 
-- Colour, type scale and spacing are all variables at the top of `styles.css`. Change `--brick` and the whole page changes accent.
-- Arabic and English are written separately in `<span class="ar">` / `<span class="en">`, not generated from one another. Both live in the DOM; the switch only hides one. The cards in `main.js` are built the same way.
-- Letter-spacing is deliberately `0` in Arabic (`html[data-lang="ar"] { --track: 0 }`): tracking breaks the joins between Arabic letters.
+The copy lives in `build/content.py`: one dictionary per project, both languages side by side. Edit it, then:
 
-## Not done
+```bash
+python3 build/build.py .
+```
 
-- The work list needs JavaScript: it is built from `projects.js` on load. With scripting off, the section shows the `<noscript>` line and a link to GitHub instead of the cards.
-- No dark theme.
-- No analytics, no forms, no backend. Contact is a `mailto:`.
+That rewrites `index.html`, every `work/*.html`, `404.html`, `sitemap.xml` and `robots.txt`. Python 3 with no packages.
+
+If you would rather edit the HTML directly, that works too: the pages are plain static files. Just know that the next `build.py` run overwrites them, so put the change in `content.py` if you intend to rebuild later.
+
+## The two languages
+
+Both languages are in the HTML at once, each in a `<span class="ar">` or `<span class="en">`, and `main.js` hides one. That means the page is complete and readable without JavaScript (it shows Arabic), search engines see both, and switching costs nothing.
+
+`<html>` carries `lang` and `dir`, and the switch sets them: Arabic is `rtl`, English is `ltr`. Layout is written in logical properties (`margin-inline`, `padding-inline-start`, `inset-inline`) so the same rules mirror correctly.
+
+Letter-spacing is `0` in Arabic (`html[data-lang="ar"] { --track: 0 }`): tracking breaks the joins between Arabic letters.
+
+## Adding a project
+
+1. Copy a project dictionary in `build/content.py`.
+2. Give it a `slug`, the two languages of `name`, `tagline`, `problem`, `built`, `hard`, `outcome`, its `stack`, and its `links`.
+3. Screenshots go in `assets/shots/` and are named in `shots`. If the project has no deployed build, leave `shots` empty: the page then carries a short note instead of an image. Do not use a mockup or a screenshot of something else.
+4. Run `python3 build/build.py .`
+
+## Rules this page follows
+
+- No claim without a source: every statement is in the project's repository, its README, or the running app.
+- A screenshot is only ever the deployed app, loaded in a browser at that width.
+- No analytics, no fonts or scripts from anyone else's server, no cookies.
+- Live links are checked before each publish.
+
+## Publishing
+
+GitHub Pages, `main`, `/ (root)`. No Actions, no Jekyll config.
