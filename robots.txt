@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ramymohamed1.github.io/sitemap.xml
