@@ -18,3 +18,22 @@ export function isLang(value: string | undefined): value is Lang {
 export function t<T>(value: Localized<T>, lang: Lang): T {
   return value[lang];
 }
+
+/** `/work/x/` in Arabic, `/en/work/x/` in English. */
+export function localePath(lang: Lang, path = '/'): string {
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  const withSlash = clean.endsWith('/') ? clean : `${clean}/`;
+  return lang === defaultLocale ? withSlash : `/en${withSlash}`;
+}
+
+/** The same page without its language prefix. */
+export function stripLocale(pathname: string): string {
+  if (pathname === '/en' || pathname === '/en/') return '/';
+  const path = pathname.startsWith('/en/') ? pathname.slice('/en'.length) : pathname;
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
+/** The other language, on the same page. */
+export function switchPath(target: Lang, pathname: string): string {
+  return localePath(target, stripLocale(pathname));
+}
