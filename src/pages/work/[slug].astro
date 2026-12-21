@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import CaseStudyPage from '../../components/pages/CaseStudyPage.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.data.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+<CaseStudyPage lang="ar" project={project} />

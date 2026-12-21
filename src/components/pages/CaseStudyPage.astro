@@ -1,0 +1,127 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Figure from '../Figure.astro';
+import CaseStudySection from '../CaseStudySection.astro';
+import SectionHead from '../SectionHead.astro';
+import ContactBlock from '../ContactBlock.astro';
+import { contact } from '../../data/home';
+import { site } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { projectPath, workPath } from '../../lib/routes';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projects'>;
+}
+
+const { lang, project } = Astro.props;
+const { data } = project;
+const strings = ui[lang];
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const index = projects.findIndex((entry) => entry.id === project.id);
+const previous = index > 0 ? projects[index - 1] : undefined;
+const next = index < projects.length - 1 ? projects[index + 1] : undefined;
+
+const title = `${data.title[lang]} · ${site.name[lang]}`;
+const shot = data.shots;
+---
+<BaseLayout lang={lang} title={title} description={data.tagline[lang]}>
+  <article class="wrap case">
+    <p class="crumb mono">
+      <a href={workPath(lang)}>{strings.allWork}</a> · {strings.caseStudy}
+    </p>
+    <h1 class="case-h1">{data.title[lang]}</h1>
+    <p class="case-tag">{data.tagline[lang]}</p>
+
+    <dl class="case-meta">
+      <div>
+        <dt class="mono">{strings.role}</dt>
+        <dd>{data.role[lang]}</dd>
+      </div>
+      <div>
+        <dt class="mono">{strings.status}</dt>
+        <dd>{data.status[lang]}</dd>
+      </div>
+      <div>
+        <dt class="mono">{strings.stack}</dt>
+        <dd>{data.stack.join(' · ')}</dd>
+      </div>
+      {
+        data.links.length > 0 && (
+          <div>
+            <dt class="mono">{strings.links}</dt>
+            <dd class="case-links">
+              {data.links.map((link) => (
+                <a href={link.href} rel="noopener noreferrer">
+                  {link.label[lang]}
+                </a>
+              ))}
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+
+    {
+      shot ? (
+        <>
+          <Figure
+            src={`/shots/${shot.desktop}`}
+            alt={shot.alt[lang]}
+            caption={shot.caption[lang]}
+            width={1600}
+            height={1000}
+          />
+          <Figure
+            src={`/shots/${shot.mobile}`}
+            alt={shot.mobileAlt[lang]}
+            caption={strings.mobileCaption}
+            width={780}
+            height={1688}
+            narrow
+          />
+        </>
+      ) : (
+        data.noShotNote && <p class="no-shot">{data.noShotNote[lang]}</p>
+      )
+    }
+
+    {data.note && <p class="note">{data.note[lang]}</p>}
+
+    <CaseStudySection title={strings.problem} items={data.sections.problem[lang]} variant="prose" />
+    <CaseStudySection title={strings.built} items={data.sections.built[lang]} />
+    <CaseStudySection title={strings.hard} items={data.sections.hard[lang]} />
+    <CaseStudySection title={strings.outcome} items={data.sections.outcome[lang]} />
+
+    {data.privateNote && <p class="aside">{data.privateNote[lang]}</p>}
+
+    <nav class="pager" aria-label={strings.navLabel}>
+      {
+        previous ? (
+          <a class="pager-a" href={projectPath(lang, previous.data.slug)}>
+            <span class="mono">{strings.previous}</span>
+            <span class="pager-t">{previous.data.title[lang]}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next && (
+          <a class="pager-a pager-next" href={projectPath(lang, next.data.slug)}>
+            <span class="mono">{strings.next}</span>
+            <span class="pager-t">{next.data.title[lang]}</span>
+          </a>
+        )
+      }
+    </nav>
+
+    <section class="sec" id="contact" aria-labelledby="contact-title">
+      <SectionHead id="contact-title" index={contact.index[lang]} title={contact.title[lang]} />
+      <ContactBlock lang={lang} />
+    </section>
+  </article>
+</BaseLayout>

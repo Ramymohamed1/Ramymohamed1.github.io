@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { workHead } from '../../data/home';
+import { site } from '../../data/site';
+import { projectPath } from '../../lib/routes';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const title = `${workHead.title[lang]} · ${site.name[lang]}`;
+---
+<BaseLayout lang={lang} title={title} description={workHead.lead[lang]}>
+  <div class="wrap case">
+    <h1 class="case-h1">{workHead.title[lang]}</h1>
+    <p class="case-tag">{workHead.lead[lang]}</p>
+    <ul class="work-list">
+      {
+        projects.map((project) => (
+          <li>
+            <a href={projectPath(lang, project.data.slug)}>
+              <span class="work-n mono">{String(project.data.order).padStart(2, '0')}</span>
+              <span>
+                <span class="work-t">{project.data.title[lang]}</span>
+                <span class="work-k">{project.data.kicker[lang]}</span>
+              </span>
+              <span class="work-y mono">{project.data.year}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

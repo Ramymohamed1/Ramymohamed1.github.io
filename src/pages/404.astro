@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+import { homePath, workPath } from '../lib/routes';
+import { site } from '../data/site';
+
+const strings = ui.ar;
+const english = ui.en;
+---
+<BaseLayout lang="ar" title={`404 · ${site.name.ar}`} description={strings.notFoundBody} navPath="/">
+  <div class="wrap hero hero-404">
+    <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span>404</p>
+    <h1 class="case-h1">{strings.notFoundTitle}</h1>
+    <p class="lead">{strings.notFoundBody}</p>
+    <div class="cta-row">
+      <a class="btn" href={homePath('ar')}>{strings.backHome}</a>
+      <a class="btn btn-ghost" href={workPath('ar')}>{strings.allWork}</a>
+    </div>
+    <p class="lead" lang="en" dir="ltr">{english.notFoundTitle} {english.notFoundBody}</p>
+    <p class="mono"><a href={homePath('en')} hreflang="en" lang="en">{english.backHome}</a></p>
+  </div>
+</BaseLayout>
