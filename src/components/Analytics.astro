@@ -1,0 +1,15 @@
+---
+/**
+ * One analytics slot, off by default.
+ *
+ * Nothing is loaded unless PUBLIC_ANALYTICS_SRC is set at build time, so this
+ * repository ships no third-party script and no tracking. The tag is inlined
+ * rather than bundled, which keeps the site's own JavaScript at zero bytes and
+ * makes the provider visible in the HTML. If the provider you choose sets
+ * cookies, a consent step is your responsibility: this component does not add
+ * one for you.
+ */
+const src = import.meta.env.PUBLIC_ANALYTICS_SRC;
+const domain = import.meta.env.PUBLIC_ANALYTICS_DOMAIN;
+---
+{src && <script is:inline defer src={src} data-domain={domain}></script>}

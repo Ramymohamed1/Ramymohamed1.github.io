@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Nav from '../components/Nav.astro';
 import SkipLink from '../components/SkipLink.astro';
+import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import type { Lang } from '../lib/i18n';
 
@@ -64,6 +65,7 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
         />
       )
     }
+    <Analytics />
   </head>
   <body>
     <SkipLink lang={lang} />
