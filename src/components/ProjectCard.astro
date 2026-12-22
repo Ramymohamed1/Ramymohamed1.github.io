@@ -9,5 +9,5 @@ const href = lang==="ar" ? `/work/${d.slug}/` : `/en/work/${d.slug}/`;
 <div class="card-head"><p class="card-meta mono"><span>{number}</span><span>{d.kicker[lang]}</span><span>{d.year}</span></p><h3><a href={href}>{d.title[lang]}</a></h3></div>
 {d.shots ? <a class="card-fig" href={href} tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset={`/shots/${d.shots.mobile}`} type="image/webp" /><img src={`/shots/${d.shots.desktop}`} alt={d.shots.alt[lang]} width="1280" height="800" loading="lazy" decoding="async" /></picture></a> : <div class="card-fig card-type" aria-hidden="true"><b>{number}</b><span class="mono">{d.kicker[lang]}</span></div>}
 <p class="card-tag">{d.tagline[lang]}</p>
-<p class="card-links">{d.links.map((l)=><a class={l.kind==="repo"?"link link-code":"link"} href={l.href} rel="noopener noreferrer">{l.label[lang]}</a>)}{!d.links.some((l)=>l.kind==="repo") && <span class="link link-code link-muted">{lang==="ar"?"الكود عند الطلب":"Code on request"}</span>}</p>
+<p class="card-links">{d.links.map((l)=><a class={l.kind==="code"?"link link-code":"link"} href={l.href} rel="noopener noreferrer">{l.label[lang]}</a>)}{!d.links.some((l)=>l.kind==="code") && <span class="link link-code link-muted">{lang==="ar"?"الكود عند الطلب":"Code on request"}</span>}</p>
 </li>
