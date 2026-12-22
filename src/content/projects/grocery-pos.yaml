@@ -44,8 +44,8 @@ shots:
     ar: 'نفس الشاشة على الموبايل: السلة فوق وأزرار الدفع الكبيرة تحت'
     en: 'The same screen on a phone: cart above, large payment buttons below'
   caption:
-    ar: شاشة البيع في النسخة المنشورة، وفيها 70 صنفًا مزروعًا للعرض.
-    en: The sale screen in the deployed build, with its 70 seeded demo products.
+    ar: شاشة البيع في نسخة عرض مزروعة بـ70 صنفًا.
+    en: The sale screen in a seeded demo build, with 70 demo products.
 sections:
   problem:
     ar:
@@ -106,10 +106,10 @@ sections:
       once means a shop loses its day.
   outcome:
     ar:
-    - نسخة منشورة تعمل الآن وفيها 70 صنفًا و3 عملاء كبيانات عرض.
+    - 'نسخة منشورة تعمل الآن، وبتفتح فاضية: تضيف أصنافك، وتفتح وردية، وتشتغل عليها.'
     - 'سويتا اختبار على السيناريو الحقيقي: 61 فحصًا و102 فحص، صفر فشل، شغّلتهما بنفسي على الالتزام 06883f5
       قبل النشر.'
     en:
-    - A deployed build that runs now, seeded with 70 products and 3 customers as demo data.
+    - 'A deployed build that runs now. It opens empty: add your products, open a shift, and work in it.'
     - 'Two test suites against the real scenario: 61 checks and 102 checks, zero failures, run by me at
       commit 06883f5 before publishing.'

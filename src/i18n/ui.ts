@@ -35,7 +35,6 @@ export type UiStrings = {
   notFoundBody: string;
   backHome: string;
   emailSubject: string;
-  footerNote: string;
   rights: string;
   otherLangNote: string;
 };
@@ -73,8 +72,6 @@ export const ui: Record<Lang, UiStrings> = {
     notFoundBody: 'الرابط قديم أو فيه حرف غلط.',
     backHome: 'الرئيسية',
     emailSubject: 'شغل جديد',
-    footerNote:
-      'الموقع مبني بـAstro ومولّد كصفحات ثابتة. مفيش JavaScript من طرف ثالث، والخطوط مستضافة مع الموقع نفسه.',
     rights: "رامي محمد",
     otherLangNote: 'الصفحة دي متاحة بالإنجليزي كمان.',
   },
@@ -110,8 +107,6 @@ export const ui: Record<Lang, UiStrings> = {
     notFoundBody: 'The link is old, or a character in it is wrong.',
     backHome: 'Home',
     emailSubject: 'New work',
-    footerNote:
-      'Built with Astro and shipped as static pages. No third-party JavaScript, and the fonts are served from this site.',
     rights: "Ramy Mohamed",
     otherLangNote: 'This page is also available in Arabic.',
   },

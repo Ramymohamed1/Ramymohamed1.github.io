@@ -405,7 +405,7 @@ main:focus {
 .foot-in {
   color:var(--ink-2);
   flex-wrap:wrap;
-  justify-content:space-between;
+  justify-content:center;
   gap:.75rem 2rem;
   font-size:.85rem;
   display:flex}
@@ -610,32 +610,7 @@ body {
   background:radial-gradient(72% 64% at 50% 40%,#e08a33 0%,#b56a1c 38%,#5e3009 68%,#140a02 92%),linear-gradient(#140a02 0%,#2a1405 50%,#000 100%);
   position:absolute;
   inset:-10% 0}
-.hero-portrait {
-  z-index:1;
-  position:absolute;
-  inset:0;
-  overflow:hidden}
-.hero-portrait img {
-  object-fit:cover;
-  object-position:50% 40%;
-  filter:grayscale()contrast(1.18)sepia(.8)saturate(3.2)hue-rotate(-10deg)brightness(.74);
-  width:100%;
-  height:100%;
-  transform:scale(1.06)}
-.hero-portrait:after {
-  content:"";
-  background:radial-gradient(72% 66% at 50% 40%,#0000 46%,#000000e0 100%),linear-gradient(#00000080 0%,#0000 16% 46%,#000000f0 96%);
-  position:absolute;
-  inset:0}
-.hero-portrait-empty {
-  letter-spacing:.34em;
-  color:#ffffff57;
-  text-transform:uppercase;
-  font-size:.62rem;
-  position:absolute;
-  inset-block-end:22vh;
-  inset-inline-start:50%;
-  translate:-50%}
+
 .stars {
   z-index:2;
   pointer-events:none;
@@ -653,22 +628,14 @@ body {
   padding-block-end:clamp(.5rem,2vh,1.25rem);
   display:grid;
   position:relative}
-.hero:after {
-  content:"";
-  z-index:2;
-  pointer-events:none;
-  background:linear-gradient(#0000 0%,#0000001f 22%,#000000d1 40%,#000000f7 56%,#000 74%);
-  height:100%;
-  position:absolute;
-  inset-block-end:0;
-  inset-inline:0}
+
 .hero-top {
   width:min(100%,34rem);
   padding-inline:var(--pad);
   text-align:start;
   text-shadow:0 1px 18px #000c}
 .hero-eyebrow {
-  color:#ffffffb8}
+  color:#ffffffe0}
 .hero-lead {
   color:#fff;
   max-width:46ch;
@@ -802,7 +769,14 @@ body {
 .big:hover {
   background:#0d0d0d}
 .big .v {
-  font-size:clamp(1.3rem,3.4vw,2.2rem)}
+  font-size:clamp(1.3rem,3.4vw,2.2rem);
+  overflow-wrap:anywhere}
+@media (width<=700px) {
+  /* the email and the github URL are long: keep them on one readable line
+     instead of letting the card clip them */
+  .big .v {
+  font-size:clamp(1rem,4.3vw,1.35rem)}
+}
 .foot {
   padding-block:2.5rem}
 @media (width<=760px) {
@@ -834,6 +808,15 @@ body {
   transform:none!important}
 }
 @media (width<=700px) {
+  /* with the photo gone the hero sizes to its copy instead of holding an empty field */
+  .hero,
+  .hero-in {
+  min-height:0}
+.hero {
+  padding-block-start:5.5rem}
+.hero-in {
+  /* room for the Arabic descenders so the big name is not cut by the section edge */
+  padding-block-end:2.8rem}
   .bar-in {
   justify-content:space-between;
   width:calc(100% - 1.5rem);
@@ -847,25 +830,13 @@ body {
 .brand {
   padding:.45rem .5rem;
   font-size:.78rem}
-.hero-portrait img {
-  object-position:50% 18%;
-  transform:scale(1)}
-.hero-portrait:after {
-  background:linear-gradient(#00000073 0%,#0000 12% 30%,#000 58%)}
+
 .hero-name {
   font-size:clamp(4.5rem,25vw,9rem);
   translate:0}
 }
 @media (width>=701px) {
-  .hero-in:before {
-  content:"";
-  inset-block:0;
-  z-index:3;
-  pointer-events:none;
-  background:linear-gradient(90deg,#000 0%,#000000f0 34%,#0000009e 62%,#0000 100%);
-  width:56vw;
-  position:absolute;
-  left:0}
+
 .hero-top {
   width:min(46vw,32rem);
   padding-inline:var(--pad) 1.5rem;
@@ -1093,3 +1064,17 @@ to {
   transform:none}
 }
 
+
+/* WhatsApp contact pill. It sits in the page at the end, not in the fixed
+   layer, so it can never cover the hero name or a line of text at any width. */
+.wa-fab {
+  display:flex;
+  width:max-content;
+  margin:clamp(1.75rem,4vw,2.5rem) auto clamp(1.75rem,4vw,2.5rem);
+  background:#25d366;
+  color:#06281a;
+  font-weight:800;
+  padding:12px 22px;
+  border-radius:999px;
+  box-shadow:0 8px 24px #00000038;
+  text-decoration:none}
