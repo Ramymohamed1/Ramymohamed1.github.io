@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# A design preview, reachable by its URL only.
+Sitemap: https://ramymohamed1.github.io/sitemap-index.xml

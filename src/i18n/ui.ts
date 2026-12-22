@@ -47,7 +47,7 @@ export const ui: Record<Lang, UiStrings> = {
     switchLabel: 'تغيير اللغة إلى الإنجليزية',
     nav: {
       work: "أعمال",
-      about: "عني",
+      about: "البرهان",
       contact: "تواصل",
     },
     navLabel: 'التنقل الرئيسي',
@@ -84,7 +84,7 @@ export const ui: Record<Lang, UiStrings> = {
     switchLabel: 'Switch the language to Arabic',
     nav: {
       work: "Work",
-      about: "About",
+      about: "Proof",
       contact: "Contact",
     },
     navLabel: 'Main navigation',

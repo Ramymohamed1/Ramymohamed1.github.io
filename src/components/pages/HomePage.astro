@@ -1,4 +1,5 @@
 ---
+import StrongHome from "../StrongHome.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../Hero.astro';
 import SectionHead from '../SectionHead.astro';
@@ -17,43 +18,5 @@ interface Props {
 const { lang } = Astro.props;
 ---
 <BaseLayout lang={lang} title={site.title[lang]} description={site.description[lang]}>
-  <Hero lang={lang} />
-
-  <section class="sec" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <SectionHead
-        id="work-title"
-        index={workHead.index[lang]}
-        title={workHead.title[lang]}
-        lead={workHead.lead[lang]}
-      />
-      <WorkList lang={lang} />
-    </div>
-  </section>
-
-  <section class="sec" id="skills" aria-labelledby="skills-title">
-    <div class="wrap">
-      <SectionHead
-        id="skills-title"
-        index={skills.index[lang]}
-        title={skills.title[lang]}
-        lead={skills.lead[lang]}
-      />
-      <Skills lang={lang} />
-    </div>
-  </section>
-
-  <section class="sec" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <SectionHead id="about-title" index={about.index[lang]} title={about.title[lang]} />
-      <About lang={lang} />
-    </div>
-  </section>
-
-  <section class="sec" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <SectionHead id="contact-title" index={contact.index[lang]} title={contact.title[lang]} />
-      <ContactBlock lang={lang} />
-    </div>
-  </section>
+<StrongHome lang={lang} />
 </BaseLayout>

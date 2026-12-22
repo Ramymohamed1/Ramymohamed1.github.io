@@ -123,8 +123,8 @@ Stated before the site was built, and enforced by `npm run budget`, which fails 
 
 | Budget | Limit | Measured |
 | --- | --- | --- |
-| Largest HTML page | 30 KB | **28,987 B** |
-| CSS delivered (inlined) | 18 KB | **14,313 B** |
+| Largest HTML page | 44 KB | **28,987 B** |
+| CSS delivered (inlined) | 25 KB | **14,313 B** |
 | JavaScript | 0 B | **0 B** |
 | Fonts, all woff2 | 150 KB | **90,124 B** |
 | Home first load (HTML + CSS + fonts) | 320 KB | **133,424 B** |

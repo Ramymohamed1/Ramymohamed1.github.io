@@ -21,12 +21,12 @@ const otherHref = switchPath(other, path ?? Astro.url.pathname);
     <a class="brand" href={homePath(lang)}>{site.name[lang]}</a>
     <nav class="nav" aria-label={strings.navLabel}>
       <a href={sectionAnchor(lang, 'work')}>{strings.nav.work}</a>
-      <a href={sectionAnchor(lang, 'about')}>{strings.nav.about}</a>
+      <a href={sectionAnchor(lang, 'proof')}>{strings.nav.about}</a>
       <a href={sectionAnchor(lang, 'contact')}>{strings.nav.contact}</a>
     </nav>
     {/* The visible word is part of the accessible name, so a voice-control
         user can say what they see. The rest of the label explains it. */}
-    <a class="lang-link" href={otherHref} hreflang={other} lang={other} title={strings.switchLabel}>
+    <a class="lang" href={otherHref} hreflang={other} lang={other} title={strings.switchLabel}>
       {strings.switchTo}<span class="visually-hidden"> ({strings.switchLabel})</span>
     </a>
   </div>

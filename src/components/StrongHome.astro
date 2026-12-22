@@ -1,0 +1,128 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+import type { Lang } from "../i18n/ui";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projects=(await getCollection("projects")).sort((a,b)=>a.data.order-b.data.order);
+---
+<!-- Strong RAMY home design in Astro source. Cards stay data-driven from src/content/projects; surrounding Arabic/English copy lives here so publishing cannot regress to the quiet version. -->
+
+<style>.ramy-hero{position:relative;overflow:hidden;min-height:92vh;display:grid;place-items:center;text-align:center;padding:110px 6vw 90px;background:radial-gradient(circle at 50% 35%,#123a5c,#05080f 65%);color:#fff}.ramy-bg{direction:ltr;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(90px,22vw,340px);font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(94,234,212,.35);pointer-events:none}.ramy-bg span{display:inline-block;animation:gather 1.6s cubic-bezier(.2,.8,.2,1) both}.ramy-bg span:nth-child(1){--x:-45vw;--y:-30vh;--r:-35deg}.ramy-bg span:nth-child(2){--x:40vw;--y:-35vh;--r:28deg;animation-delay:.12s}.ramy-bg span:nth-child(3){--x:-40vw;--y:35vh;--r:24deg;animation-delay:.24s}.ramy-bg span:nth-child(4){--x:45vw;--y:30vh;--r:-28deg;animation-delay:.36s}@keyframes gather{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.8);opacity:0}to{transform:none;opacity:1}}.ramy-written{position:relative;animation:rise 1s ease 1.35s both}.ramy-written .name{font-size:clamp(64px,14vw,190px);font-weight:900;line-height:.95;letter-spacing:.04em}.ramy-written .role{font-size:clamp(24px,4vw,44px);font-weight:800;color:#5eead4;margin-top:18px}.ramy-written .tag{font-size:clamp(22px,3.4vw,38px);margin-top:14px}.ramy-written a{display:inline-block;margin:28px 8px 0;padding:15px 26px;border-radius:999px;background:#25d366;color:#06281a;font-weight:900;text-decoration:none}@keyframes rise{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.ramy-bg span,.ramy-written{animation:none}}</style>
+<section class="ramy-hero">
+<div class="ramy-bg" aria-hidden="true">
+<span>R</span>
+<span>A</span>
+<span>M</span>
+<span>Y</span>
+</div>
+<div class="ramy-written">
+<div class="name">RAMY</div>
+<div class="role">{lang==="ar"?"Fullstack":"Full Stack Developer"}</div>
+<div class="tag">{lang==="ar"?"ابني موقعك من البداية":"Build Your Project From A to Z"}</div>
+<a href="https://wa.me/201095943993" target="_blank" rel="noopener">{lang==="ar"?"واتساب 01095943993":"WhatsApp 01095943993"}</a>
+</div>
+</section>
+<section class="hero">
+<div class="hero-bg" aria-hidden="true">
+</div>
+<div class="stars" aria-hidden="true">
+</div>
+<div class="hero-portrait" aria-hidden="true">
+<picture>
+<source media="(max-width: 700px)" srcset="/shots/grocery-pos-mobile.webp">
+<img src="/shots/grocery-pos-desktop.webp" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+</picture>
+</div>
+<div class="hero-in">
+<div class="hero-top">
+<p class="eyebrow hero-eyebrow mono">
+<span class="dot" aria-hidden="true">
+</span>{lang==="ar"?"مطوّر باك إند وفول ستاك · المنصورة، مصر":"Backend &amp; full-stack developer · Mansoura, Egypt"}</p>
+<p class="hero-lead">{lang==="ar"?"الباك إند هو الأساس: Node.js وTypeScript وPostgreSQL، ومخططات وواجهات برمجية بتتصمم على الورق قبل الكود. وفوق ده واجهات عربية هي الأصل مش ترجمة، والاتجاه صح من أول عنصر.":"The backend comes first: Node.js, TypeScript and PostgreSQL, with schemas and APIs designed on paper before they are written. On top of that, Arabic-first interfaces that were never a translation, with RTL right from the first element."}</p>
+<div class="cta-row">
+<a class="btn" href={lang==="ar"?"/#work":"/en/#work"}>{lang==="ar"?"شوف الأعمال":"See the work"}</a>
+<a class="btn btn-ghost" href={lang==="ar"?"/#contact":"/en/#contact"}>{lang==="ar"?"كلمني":"Get in touch"}</a>
+</div>
+</div>
+<h1 class="hero-name">
+<span>{lang==="ar"?"رامي":"ramy"}</span>
+</h1>
+</div>
+<p class="hero-scroll mono" aria-hidden="true">scroll</p>
+</section>
+<section class="sec" id="work" aria-labelledby="work-title">
+<div class="wrap">
+<div class="sec-head">
+<p class="idx mono">01</p>
+<h2 id="work-title">{lang==="ar"?"أعمال":"Work"}</h2>
+<p class="sec-lead">{lang==="ar"?"سبعة أنظمة. كل واحد فيه المشكلة، واللي بنيته، وأصعب جزء، والنتيجة. الصور من التطبيق نفسه وقت التحميل، على الكمبيوتر والموبايل.":"Seven systems. Each one has the problem, what I built, the hardest part, and the outcome. The screenshots are the running app at load time, on desktop and on a phone."}</p>
+</div>
+<div class="work-band">
+<ul class="cards carousel">{projects.map((project,i)=>
+<ProjectCard project={project} lang={lang} number={String(i+1).padStart(2,"0")} />)}</ul>
+</div>
+</div>
+</section>
+<section class="sec" id="proof" aria-labelledby="proof-title">
+<div class="wrap">
+<div class="sec-head">
+<p class="idx mono">02</p>
+<h2 id="proof-title">{lang==="ar"?"البرهان":"Proof"}</h2>
+<p class="sec-lead">{lang==="ar"?"الأرقام دي مش وعود: كل واحد منها تقدر تتأكد منه من مشروع منشور فوق، أو من الموقع اللي إنت واقف عليه دلوقتي.":"These numbers are not promises: every one of them can be checked against a live project above, or against the page you are standing on right now."}</p>
+</div>
+<ul class="nums">
+<li>
+<b>07</b>
+<span>{lang==="ar"?"أنظمة كاملة، من قاعدة البيانات للشاشة":"complete systems, database to screen"}</span>
+</li>
+<li>
+<b>05</b>
+<span>{lang==="ar"?"نسخ شغّالة على الإنترنت تفتحها دلوقتي":"live builds you can open right now"}</span>
+</li>
+<li>
+<b>02</b>
+<span>{lang==="ar"?"لغتان بواجهة واحدة ومحتوى واحد":"languages, one interface, one body of content"}</span>
+</li>
+</ul>
+</div>
+</section>
+<section class="sec" id="contact" aria-labelledby="contact-title">
+<div class="wrap">
+<div class="sec-head">
+<p class="idx mono">03</p>
+<h2 id="contact-title">{lang==="ar"?"تواصل":"Contact"}</h2>
+</div>
+<p class="contact-lead">{lang==="ar"?"عندك نظام محتاج يُبنى، أو نظام قائم محتاج يتظبط؟ ابعت سطرين عن الحالة اللي فيها، وأرد عليك بما يحتاجه الأمر قبل ما نبدأ.":"Something that needs building, or an existing system that needs fixing? Send two lines about where it stands, and I will come back with what it takes before we start."}</p>
+<div class="contact-links">
+<a class="big" href={lang==="ar"?"mailto:ramyelkot9@gmail.com?subject=%D8%B4%D8%BA%D9%84%20%D8%AC%D8%AF%D9%8A%D8%AF":"mailto:ramyelkot9@gmail.com?subject=New%20work"}>
+<span class="mono">{lang==="ar"?"البريد":"Email"}</span>
+<span class="v">ramyelkot9@gmail.com</span>
+</a>
+<a class="big" href="https://github.com/Ramymohamed1" rel="me noopener">
+<span class="mono">{lang==="ar"?"جيت هب":"GitHub"}</span>
+<span class="v">github.com/Ramymohamed1</span>
+</a>
+</div>
+</div>
+</section>
+<section style="padding:80px 6vw">
+<h2>{lang==="ar"?"عني":"About"}</h2>
+<p>{lang==="ar"?"رامي محمد، Backend / Full Stack Developer. أبني أنظمة كاملة: API وقاعدة بيانات وواجهة وتشغيل، بتركيز على منطق العمل الحقيقي مثل الحجوزات والعربون والمخزون والفواتير.":"Ramy Mohamed, Backend / Full Stack Developer. I build complete systems: API, database, interface and deployment, focused on real business logic such as bookings, deposits, inventory and invoicing."}</p>
+<h2>{lang==="ar"?"مهارات وأدوات":"Skills and tools"}</h2>
+<p>{lang==="ar"?"Node.js · TypeScript · Express · PostgreSQL · SQLite · Prisma · REST APIs · Authentication · Payments state machines · Testing · Docker · GitHub Actions · Render":"Node.js · TypeScript · Express · PostgreSQL · SQLite · Prisma · REST APIs · Authentication · Payment state machines · Testing · Docker · GitHub Actions · Render"}</p>
+<h2>{lang==="ar"?"خدمات":"Services"}</h2>
+<p>{lang==="ar"?"متاجر إلكترونية، أنظمة حجز وعربون، فواتير وروابط مشاركة، نقاط بيع تعمل دون اتصال، لوحات تحكم، وتكاملات دفع.":"E-commerce, booking and deposit systems, invoicing with shareable links, offline point of sale, admin dashboards and payment integrations."}</p>
+<h2>{lang==="ar"?"عملية الشغل":"Process"}</h2>
+<p>{lang==="ar"?"فهم المشكلة، نمذجة البيانات، بناء أصعب منطق أولًا، اختبارات على الحالات الحساسة، نشر ومراجعة على النسخة الحية.":"Understand the problem, model the data, build the hardest logic first, test the sensitive cases, deploy and review on the live version."}</p>
+<h2>{lang==="ar"?"InvoiceDesk أم الكاشير؟":"InvoiceDesk or the POS?"}</h2>
+<p>{lang==="ar"?"InvoiceDesk للفواتير والعملاء وروابط الفاتورة العامة وتصدير PDF. الكاشير Grocery POS لنقطة بيع داخل محل: بيع سريع دون اتصال، مرتجعات، آجل، ورديات وتقرير يومي.":"InvoiceDesk is for invoices, clients, public invoice links and PDF export. Grocery POS is an in-shop till: fast offline sales, returns, credit, shifts and a daily report."}</p>
+</section>
+<section style="padding:100px 6vw">
+<h2>{lang==="ar"?"أقدر أعملك إيه؟":"What can I build for you?"}</h2>
+<p>{lang==="ar"?"مش بس الأنظمة المعروضة هنا. أقدر أبني أي موقع أو نظام شغلك محتاجه: موقع شركة، متجر إلكتروني، نظام حجز، لوحة إدارة، API، أو نظام مخصص على مقاس طريقة شغلك. قولي المشكلة، وأنا أحوّلها لمنتج شغال.":"Not only the systems shown here. I can build whatever site or system your business needs: a company website, an online store, a booking system, an admin dashboard, an API, or a custom system shaped around how you work. Tell me the problem and I will turn it into a working product."}</p>
+<p>
+<a href="https://wa.me/201095943993">{lang==="ar"?"كلمني واتساب: 01095943993":"WhatsApp me: 01095943993"}</a>
+</p>
+</section>
+

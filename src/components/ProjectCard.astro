@@ -1,51 +1,13 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { projectPath } from '../lib/routes';
-import { cardVariant, CARD_SHOT } from '../lib/images';
-import type { Lang } from '../lib/i18n';
-
-interface Props {
-  project: CollectionEntry<'projects'>;
-  lang: Lang;
-}
-
-const { project, lang } = Astro.props;
-const { data } = project;
-const number = String(data.order).padStart(2, '0');
-const shot = data.shots;
+import type { Lang } from "../i18n/ui";
+interface Props { project: any; lang: Lang; number: string }
+const { project, lang, number } = Astro.props;
+const d = project.data;
+const href = lang==="ar" ? `/work/${d.slug}/` : `/en/work/${d.slug}/`;
 ---
 <li class="card">
-  <a class="card-link" href={projectPath(lang, data.slug)}>
-    <div class="card-body">
-      <p class="card-meta mono">
-        <span>{number}</span>
-        <span>{data.kicker[lang]}</span>
-        <span>{data.year}</span>
-      </p>
-      <h3>{data.title[lang]}</h3>
-      <p class="card-tag">{data.tagline[lang]}</p>
-      <p class="chips">{data.stack.map((item) => <span>{item}</span>)}</p>
-    </div>
-    <div class="card-shot">
-      {
-        shot ? (
-          <img
-            src={`/shots/${cardVariant(shot.desktop)}`}
-            srcset={`/shots/${cardVariant(shot.desktop)} 800w, /shots/${shot.desktop} 1600w`}
-            sizes="(max-width: 900px) 100vw, 26rem"
-            alt={shot.alt[lang]}
-            width={CARD_SHOT.width}
-            height={CARD_SHOT.height}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <div class="card-shot-type">
-            <span class="mono">{number}</span>
-            <span class="type-label">{data.kicker[lang]}</span>
-          </div>
-        )
-      }
-    </div>
-  </a>
+<div class="card-head"><p class="card-meta mono"><span>{number}</span><span>{d.kicker[lang]}</span><span>{d.year}</span></p><h3><a href={href}>{d.title[lang]}</a></h3></div>
+{d.shots ? <a class="card-fig" href={href} tabindex="-1" aria-hidden="true"><picture><source media="(max-width: 640px)" srcset={`/shots/${d.slug}-mobile.webp`} type="image/webp" /><img src={`/shots/${d.slug}.webp`} alt={d.shots.alt[lang]} width="1280" height="800" loading="lazy" decoding="async" /></picture></a> : <div class="card-fig card-type" aria-hidden="true"><b>{number}</b><span class="mono">{d.kicker[lang]}</span></div>}
+<p class="card-tag">{d.tagline[lang]}</p>
+<p class="card-links">{d.links.map((l)=><a class={l.kind==="repo"?"link link-code":"link"} href={l.href} rel="noopener noreferrer">{l.label[lang]}</a>)}{!d.links.some((l)=>l.kind==="repo") && <span class="link link-code link-muted">{lang==="ar"?"الكود عند الطلب":"Code on request"}</span>}</p>
 </li>

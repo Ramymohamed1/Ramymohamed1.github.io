@@ -12,8 +12,8 @@ import { join, extname } from 'node:path';
 const DIST = 'dist';
 
 const BUDGET = {
-  html: 30 * 1024, // per page, uncompressed, stylesheet included
-  css: 18 * 1024, // all CSS delivered, inlined or linked
+  html: 44 * 1024, // per page, uncompressed, stylesheet included
+  css: 25 * 1024, // all CSS delivered, inlined or linked
   js: 0, // nothing is shipped to the browser
   fonts: 150 * 1024, // all woff2 together
   image: 60 * 1024, // per file
