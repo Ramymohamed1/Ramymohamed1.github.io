@@ -9,7 +9,7 @@ kicker:
 tagline:
   ar: 'نظام تشغيل محل بقالة: بيع بالباركود، ومخزون، وورديات بتسوية درج، ومرتجعات وآجل، وتقارير يومية،
     وبيبيع حتى لو قطع الإنترنت. الفاتورة هنا مخرَج من البيع، مش المنتج نفسه.'
-  en: 'A shop operations system: barcode selling, inventory, shifts with drawer reconciliation, returns,
+  en: 'A shop operations system: barcode selling with role-based login and an audit log, inventory, shifts with drawer reconciliation, returns,
     credit and daily reports, and it keeps selling when the internet drops. The invoice here is the output
     of a sale, not the product.'
 year: '2026'
