@@ -4,6 +4,7 @@
  * only chrome lives here.
  */
 import type { Lang } from '../lib/i18n';
+export type { Lang };
 
 export const languages: Record<Lang, string> = { ar: 'العربية', en: 'English' };
 

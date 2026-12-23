@@ -76,6 +76,6 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
     <Footer lang={lang} />
   <a class="wa-fab" href="https://wa.me/201095943993" target="_blank" rel="noopener">WhatsApp 01095943993</a>
 <style>@media (prefers-reduced-motion: no-preference){.rv{opacity:0;transform:translateY(36px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}}</style>
-<script>const init=()=>{const e=document.querySelectorAll("section:not(.ramy-hero),article,.card,h2");e.forEach((x,i)=>{x.classList.add("rv");x.style.transitionDelay=(i%4*70)+"ms"});const o=new IntersectionObserver(s=>{for(const x of s)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.12});e.forEach(x=>o.observe(x))};if(document.readyState==="loading")addEventListener("DOMContentLoaded",init);else init();setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),2500);</script>
+<script>const init=()=>{const e=document.querySelectorAll("section:not(.ramy-hero),article,.card,h2");e.forEach((x,i)=>{x.classList.add("rv");(x as HTMLElement).style.transitionDelay=(i%4*70)+"ms"});const o=new IntersectionObserver(s=>{for(const x of s)if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}},{threshold:.12});e.forEach(x=>o.observe(x))};if(document.readyState==="loading")addEventListener("DOMContentLoaded",init);else init();setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),2500);</script>
 </body>
 </html>
