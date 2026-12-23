@@ -29,11 +29,14 @@ links:
     ar: "الديمو الحي"
     en: Open the live demo
   kind: live
+- href: https://github.com/Ramymohamed1/sinan-dental-demo
+  label:
+    ar: "Code"
+    en: Code
+  kind: code
 privateNote:
-  ar: المستودع خاص، والعيادة والأطباء والأسعار كلها بيانات وهمية للعرض. مفيش فلوس حقيقية ولا مزوّد دفع
-    بيتواصل معاه.
-  en: The repository is private. The clinic, doctors and prices are fictional demo data. No real money
-    moves and no payment provider is contacted.
+  ar: "Code is public."
+  en: "The repository is public."
 shots:
   desktop: dental-desktop.webp
   mobile: dental-mobile.webp
@@ -60,49 +63,3 @@ sections:
       التانية.
     - 'حالة العربون: أُنشئ، قيد المعالجة، مدفوع، فاشل، استرداد معلّق، ومسترد، وكل انتقال بيتسجل في سجل
       الأحداث.'
-    - 'شاشة الاستقبال: أجندة اليوم بشرائح الحجز والعربون، ملف المريض، وخريطة الأسنان.'
-    - شاشة للمريض يدير بيها حجزه بالكود ورقم الهاتف، ويعيد الجدولة قبل الموعد بساعتين.
-    - 'الموقع التعريفي للعيادة بيتولّد من مولد وصفحات، والـAPI هو المنتج: الصفحات بتعرض اللي الـAPI بيرجّعه
-      ولا تقرر فلوس ولا حالة.'
-    en:
-    - A four-step booking where the slot is held from the moment it is picked, not at the payment step,
-      and the amount is shown from step two.
-    - 'Deposit states: initiated, processing, paid, failed, refund pending, refunded, with every transition
-      written to an event log.'
-    - 'The reception screen: the day''s agenda with booking and deposit chips, the patient file, and a
-      tooth chart.'
-    - A patient screen to manage a booking with the code and phone number, and to reschedule up to two
-      hours before the appointment.
-    - The clinic's public site is generated output from a generator and its data; the API is the product,
-      and the pages render what it returns without deciding money or state.
-  hard:
-    ar:
-    - الحجز مش بيتأكد غير بحدث دفع مُتحقَّق منه، مش بنداء من المتصفح. وده الفرق بين نظام يقبل عربون ونظام
-      بيصدّق أي حد بيقول إنه دفع.
-    - نافذة الاسترداد بتتقاس من أول موعد حجزه المريض، مش من الموعد الحالي. تأجيل الموعد بينقل الحجز ويسيب
-      المرساة، فمفيش حد بيحوّل إلغاء متأخر إلى استرداد كامل بتأجيله شهر.
-    - الفتحة بتتاخد في نفس المعاملة اللي بتحرر القديمة، فإعادة الجدولة اللي بتفشل بتسيب الحجز الأصلي سليم.
-      والشبكة بخطوة 30 دقيقة، والخدمة اللي مدتها 45 دقيقة بتاخد خليتين وتهدر 15.
-    - 'كود الحجز من مولّد أرقام عشوائية آمن (32^8 احتمالًا)، والكود لوحده مش كفاية: إدارة الحجز محتاجة
-      رقم الهاتف معاه. وبيانات المريض بتتحفظ على الحجز لحد ما العربون يتأكد، فمحدش يقدر يعرف إن رقمًا
-      ما مسجل عند العيادة بمجرد إنه كتبه.'
-    en:
-    - A booking is confirmed only by a verified payment event, not by a call from the browser. That is
-      the difference between a system that takes a deposit and one that believes anyone who says they
-      paid.
-    - The refund window is measured from the first appointment the patient booked, not the current one.
-      Rescheduling moves the booking and keeps the anchor, so nobody turns a late cancellation into a
-      full refund by moving it a month out.
-    - New cells are claimed in the same transaction that releases the old ones, so a failed reschedule
-      leaves the original booking intact. The grid step is 30 minutes, so a 45-minute service claims two
-      cells and wastes 15.
-    - 'Booking codes come from a CSPRNG (32^8 possibilities), and a code alone is not enough: managing
-      a booking also needs the phone number. Patient details stay on the booking until a deposit is verified,
-      so nobody can detect that a phone number is registered by typing it.'
-  outcome:
-    ar:
-    - 'نموذج شغال بالكامل: حجز، عربون، أجندة، ملف مريض، وإعادة جدولة.'
-    - '39 اختبارًا على المنطق الحسّاس: الفتحات، التزامن، حالات العربون، قواعد الاسترداد، والتشديد.'
-    en:
-    - 'A complete working demo: booking, deposit, agenda, patient file and rescheduling.'
-    - '39 tests over the sensitive logic: slots, concurrency, deposit states, refund rules and hardening.'
