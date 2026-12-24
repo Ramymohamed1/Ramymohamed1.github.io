@@ -8,7 +8,7 @@ const projects=(await getCollection("projects")).sort((a,b)=>a.data.order-b.data
 ---
 <!-- Strong RAMY home design in Astro source. Cards stay data-driven from src/content/projects; surrounding Arabic/English copy lives here so publishing cannot regress to the quiet version. -->
 
-<style>.ramy-hero{position:relative;overflow:hidden;min-height:92vh;display:grid;place-items:center;text-align:center;padding:110px 6vw 90px;background:radial-gradient(circle at 50% 35%,#123a5c,#05080f 65%);color:#fff}.ramy-bg{direction:ltr;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(90px,22vw,340px);font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(94,234,212,.35);pointer-events:none}.ramy-bg span{display:inline-block;animation:gather 1.6s cubic-bezier(.2,.8,.2,1) both}.ramy-bg span:nth-child(1){--x:-45vw;--y:-30vh;--r:-35deg}.ramy-bg span:nth-child(2){--x:40vw;--y:-35vh;--r:28deg;animation-delay:.12s}.ramy-bg span:nth-child(3){--x:-40vw;--y:35vh;--r:24deg;animation-delay:.24s}.ramy-bg span:nth-child(4){--x:45vw;--y:30vh;--r:-28deg;animation-delay:.36s}@keyframes gather{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.8);opacity:0}to{transform:none;opacity:1}}.ramy-written{position:relative;animation:rise 1s ease 1.35s both}.ramy-written .name{font-size:clamp(64px,14vw,190px);font-weight:900;line-height:.95;letter-spacing:.04em}.ramy-written .role{font-size:clamp(24px,4vw,44px);font-weight:800;color:#5eead4;margin-top:18px}.ramy-written .tag{font-size:clamp(22px,3.4vw,38px);margin-top:14px}.ramy-written a{display:inline-block;margin:28px 8px 0;padding:15px 26px;border-radius:999px;background:#25d366;color:#06281a;font-weight:900;text-decoration:none}@keyframes rise{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.ramy-bg span,.ramy-written{animation:none}}</style>
+<style>.ramy-hero{position:relative;overflow:hidden;min-height:92vh;display:grid;place-items:center;text-align:center;padding:110px 6vw 90px;background:radial-gradient(circle at 50% 35%,#123a5c,#05080f 65%);color:#fff}.ramy-bg{direction:ltr;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(90px,22vw,340px);font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(94,234,212,.35);pointer-events:none}.ramy-bg span{display:inline-block;animation:gather 1.6s cubic-bezier(.2,.8,.2,1) both}.ramy-bg span:nth-child(1){--x:-45vw;--y:-30vh;--r:-35deg}.ramy-bg span:nth-child(2){--x:40vw;--y:-35vh;--r:28deg;animation-delay:.12s}.ramy-bg span:nth-child(3){--x:-40vw;--y:35vh;--r:24deg;animation-delay:.24s}.ramy-bg span:nth-child(4){--x:45vw;--y:30vh;--r:-28deg;animation-delay:.36s}@keyframes gather{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.8);opacity:0}to{transform:none;opacity:1}}.ramy-written{position:relative;animation:rise 1s ease 1.35s both}.ramy-written .name{font-size:clamp(64px,14vw,190px);font-weight:900;line-height:.95;letter-spacing:.04em}.ramy-written .role{font-size:clamp(24px,4vw,44px);font-weight:800;color:#5eead4;margin-top:18px}.ramy-written .tag{font-size:clamp(22px,3.4vw,38px);margin-top:14px}.ramy-written a{display:inline-block;margin:28px 8px 0;padding:15px 26px;border-radius:999px;background:#25d366;color:#06281a;font-weight:900;text-decoration:none}@keyframes rise{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}.ramy-written:focus-within{animation:none;opacity:1}@media(prefers-reduced-motion:reduce){.ramy-bg span,.ramy-written{animation:none}}</style>
 <section class="ramy-hero">
 <div class="ramy-bg" aria-hidden="true">
 <span>R</span>
@@ -33,7 +33,7 @@ const projects=(await getCollection("projects")).sort((a,b)=>a.data.order-b.data
 <div class="hero-top">
 <p class="eyebrow hero-eyebrow mono">
 <span class="dot" aria-hidden="true">
-</span>{lang==="ar"?"مطوّر باك إند وفول ستاك · المنصورة، مصر":"Backend &amp; full-stack developer · Mansoura, Egypt"}</p>
+</span>{lang==="ar"?"مطوّر باك إند وفول ستاك · المنصورة، مصر":"Backend & full-stack developer · Mansoura, Egypt"}</p>
 <p class="hero-lead">{lang==="ar"?"الباك إند هو الأساس: Node.js وTypeScript وPostgreSQL، ومخططات وواجهات برمجية بتتصمم على الورق قبل الكود. وفوق ده واجهات عربية هي الأصل مش ترجمة، والاتجاه صح من أول عنصر.":"The backend comes first: Node.js, TypeScript and PostgreSQL, with schemas and APIs designed on paper before they are written. On top of that, Arabic-first interfaces that were never a translation, with RTL right from the first element."}</p>
 <div class="cta-row">
 <a class="btn" href={lang==="ar"?"/#work":"/en/#work"}>{lang==="ar"?"شوف الأعمال":"See the work"}</a>
@@ -51,7 +51,7 @@ const projects=(await getCollection("projects")).sort((a,b)=>a.data.order-b.data
 <div class="sec-head">
 <p class="idx mono">01</p>
 <h2 id="work-title">{lang==="ar"?"أعمال":"Work"}</h2>
-<p class="sec-lead">{lang==="ar"?"سبعة أنظمة. كل واحد فيه المشكلة، واللي بنيته، وأصعب جزء، والنتيجة. الصور من التطبيق نفسه وقت التحميل، على الكمبيوتر والموبايل.":"Seven systems. Each one has the problem, what I built, the hardest part, and the outcome. The screenshots are the running app at load time, on desktop and on a phone."}</p>
+<p class="sec-lead">{lang==="ar"?"سبعة مشاريع. كل واحد فيه المشكلة، واللي بنيته، وأصعب جزء، والنتيجة وحالته. والصور اللي موجودة من التطبيق نفسه وقت التحميل، على الكمبيوتر والموبايل.":"Seven projects. Each one has the problem, what I built, the hardest part, the outcome and its status. Where there is a screenshot, it is the running app at load time, on desktop and on a phone."}</p>
 </div>
 <div class="work-band">
 <ul class="cards carousel">{projects.map((project,i)=>
@@ -68,8 +68,8 @@ const projects=(await getCollection("projects")).sort((a,b)=>a.data.order-b.data
 </div>
 <ul class="nums">
 <li>
-<b>07</b>
-<span>{lang==="ar"?"أنظمة كاملة، من قاعدة البيانات للشاشة":"complete systems, database to screen"}</span>
+<b>04</b>
+<span>{lang==="ar"?"أنظمة كاملة من قاعدة البيانات للشاشة، واحد منها نموذج عرض":"complete systems, database to screen, one of them a demo"}</span>
 </li>
 <li>
 <b>05</b>

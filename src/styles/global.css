@@ -95,7 +95,7 @@ html {
 body {
   background:var(--bg);
   color:var(--ink);
-  font-family:Plex Arabic,Plex Arabic Fallback,system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
   font-size:var(--body);
   line-height:var(--lh);
   -webkit-font-smoothing:antialiased;
@@ -124,7 +124,7 @@ main:focus {
   padding-inline:var(--pad);
   margin-inline:auto}
 .mono {
-  font-family:Plex Mono,ui-monospace,monospace;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
   font-size:var(--mono);
   letter-spacing:var(--track);
   text-transform:uppercase;
@@ -179,7 +179,7 @@ main:focus {
   padding-inline:.35rem;
   font-size:.92rem;
   display:inline-flex}
-.nav a:hover,.lang:hover,.nav a:focus-visible {
+.nav a:hover,.lang:hover,.nav a:focus-visible,.lang:focus-visible {
   color:var(--ink);
   border-block-end-color:var(--accent)}
 .lang {
@@ -314,7 +314,7 @@ main:focus {
   display:flex}
 .card-type b {
   color:var(--accent);
-  font-family:Plex Mono,monospace;
+  font-family:"IBM Plex Mono",monospace;
   font-size:2.2rem;
   font-weight:400}
 .card-tag {
@@ -1059,7 +1059,7 @@ to {
   opacity:0;
   transform:translateY(36px) scale(.985);
   transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in {
+.rv.in,.rv:focus-within {
   opacity:1;
   transform:none}
 }
@@ -1078,3 +1078,17 @@ to {
   border-radius:999px;
   box-shadow:0 8px 24px #00000038;
   text-decoration:none}
+
+/* Arabic script: letter-spacing breaks the joins between letters, so it is 0
+   on the RTL pages, mono labels included (they carry Arabic there). The
+   English pages keep their tracked mono labels and tight headings. */
+[dir="rtl"] .mono,
+[dir="rtl"] .brand,
+[dir="rtl"] .hero-h,
+[dir="rtl"] .sec-head h2,
+[dir="rtl"] .card h3,
+[dir="rtl"] .nums b,
+[dir="rtl"] .big .v,
+[dir="rtl"] .case-h1,
+[dir="rtl"] .hero-name {
+  letter-spacing:0}
